@@ -898,7 +898,7 @@ function treeNodeHtml(spirit, n, style, prereqSatisfied) {
  ? `<span class="tree-node-tier-badge" title="${escapeHtml(t('detail.emoteLevelBadgeTitleTemplate', { n: tierBadge.n, total: tierBadge.total }))}">Lv${tierBadge.n}</span>`
  : `<span class="tree-node-tier-badge" title="${escapeHtml(t(tierBadge.mode === 'cape' ? 'detail.capeTierTitleTemplate' : 'detail.tierVariantTitleTemplate', { n: tierBadge.n, total: tierBadge.total }))}">T${tierBadge.n}</span>`)
  : '';
- const passBadgeHtml = (n.cost && n.cost.sh) ? '<span class="tree-node-pass-badge" aria-hidden="true">✦</span>' : '';
+ const passBadgeHtml = (n.pass || (n.cost && n.cost.sh)) ? '<span class="tree-node-pass-badge" aria-hidden="true">✦</span>' : '';
  return `
  <div class="tree-node-wrap" style="${style || ''}">
  <div class="tree-node-circle-holder">

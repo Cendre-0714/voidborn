@@ -12,13 +12,14 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.28.1',
+    version: '2026.12.28.2',
     title: { ja: 'ウィークリー確認・ビンゴ通知の非表示・次回旅の精霊の予想', en: 'Weekly check, hideable bingo notice, next Traveling Spirit prediction' },
     date: '2026-12-28',
     items: [
       { type: 'new', ja: 'お知らせに毎週水曜のウィークリー確認を追加しました。原罪の転生・染料交換所・巣づくり工房の週替わりを済ませたか、水曜（太平洋時間）から確かめます。「やった」でその週は出さず、「やらない」で以後出さなくなります（表示設定で戻せます）。染料交換所と巣づくり工房のリセットは金曜です（tai-hub 追随）。', en: 'Notices now include a Wednesday weekly check: Eden rebirth, dye exchange and Nesting Workshop rotation, checked from Wednesday (Pacific Time). “Done” hides it for the week, “Skip” turns it off (restore in Display Settings). Dye exchange and the workshop reset on Friday. (Following tai-hub.)' },
       { type: 'improve', ja: '今週のビンゴのお知らせに「表示しない」ボタンを付けました。消したあとは表示設定の「週替わりビンゴのお知らせ」で戻せます。季節終了のお知らせのボタンは、星のキャンドル計算機から精霊ツリー管理へ変えました（tai-hub 追随）。', en: 'The weekly bingo notice now has a Hide button; bring it back with “Weekly bingo notice” in Display Settings. The season-ending notice button now opens Spirit Trees instead of the Star Candle calculator. (Following tai-hub.)' },
       { type: 'improve', ja: '再訪精霊データベースに、次の旅の精霊の最有力候補として「祝祭の旋舞家」（12/31〜1/4の予想、12/30確定予定）を載せました（tai-hub 追随）。', en: 'The Revisit Database now shows Festival Spin Dancer as the most likely next Traveling Spirit (predicted Dec 31–Jan 4, to be confirmed Dec 30), following tai-hub.', route: 'tai-revisit' },
+      { type: 'fix', ja: '集いの季節の4精霊（完美训斥学员・芬芳白日梦林务员・哼唱怯懦学员・火爆轻笑斥候）のツリーを、利用者提供の交換図どおりに修正しました。価格と合計（115・115・75・97、4人で402季節キャンドル）は元々一致していましたが、フレンドシップとエモートLv2（訓練生はマスク）のノードがツリーに表示されていなかったため、段組みの格子表示に直し、シーズンパス専用ノードに✦印を付けました。重複していたノードIDも一意化しています（解放記録が混ざる問題の修正）。', en: 'Fixed the four Season of Gathering spirit trees to match the exchange chart: prices and totals (115/115/75/97, 402 season candles in all) already matched, but the Friendship and Emote Lv2 nodes (Mask for the Cadet) were not rendering in the tree. Trees now use the tiered grid, season-pass nodes carry a ✦ badge, and duplicated node IDs were made unique so unlock records no longer collide.', route: 'spirit-catalog' },
       { type: 'fix', ja: 'アイテム所持管理の8カテゴリで並び順を修正し、英語表示で星のキャンドルを季節キャンドルと取り違えていた表記を Star Candles に直しました（tai-hub 追随。所持記録は変わりません）。', en: 'Fixed item ordering in 8 Item Tracker categories, and corrected the English label that confused Star Candles with Season Candles. Ownership records are unchanged. (Following tai-hub.)', route: 'item' },
     ],
   },
