@@ -359,6 +359,7 @@ export function computeTreeLayout(s) {
   const xOf = {};
   const parentOf = {};
   function assign(guid, depth, x) {
+    if (guid in depthOf) return; // 格子型ツリー（集いの季節等）はnw/n/neが循環するため訪問済みで止める
     depthOf[guid] = depth;
     xOf[guid] = x;
     const node = nodeMap[guid];
