@@ -86,3 +86,32 @@ html[data-theme="dark"]:not([data-hub-theme]) body {
   }
   html:not([data-hub-theme]) body { background-image: none; }
 }
+
+/* ================================================================
+   Liquid Glass 动效（iOS Liquid Glass UI Motion 参数）:
+   スプリング omega=16 / zeta=0.6（按压）、hover omega=17/12。
+   CSS 近似: cubic-bezier(0.34,1.45,0.64,1) 0.45s オーバーシュート、
+   按压缩放 0.935 + 下沉 1.5px + 影收小。reduced-motion で無効。
+   ================================================================ */
+.site-dock button, .modal-close-btn,
+.pf-modal-card button, .modal-card button,
+.feature-btn, .cat-card {
+  transition: transform 0.45s cubic-bezier(0.34, 1.45, 0.64, 1), box-shadow 0.3s ease;
+}
+.site-dock button:active, .modal-close-btn:active,
+.pf-modal-card button:active, .modal-card button:active {
+  transform: translateY(1.5px) scale(0.935);
+  transition-duration: 0.12s;
+}
+.feature-btn:active, .cat-card:active {
+  transform: translateY(1.5px) scale(0.97);
+  transition-duration: 0.12s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-dock button, .modal-close-btn,
+  .pf-modal-card button, .modal-card button,
+  .feature-btn, .cat-card { transition: none; }
+  .site-dock button:active, .modal-close-btn:active,
+  .pf-modal-card button:active, .modal-card button:active,
+  .feature-btn:active, .cat-card:active { transform: none; }
+}

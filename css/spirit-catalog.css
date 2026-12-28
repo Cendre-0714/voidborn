@@ -237,11 +237,23 @@
 @keyframes viewFadeIn { from { opacity: 0; } to { opacity: 1; } }
 /* 開いた瞬間に画面の正中央へ出す。カード自体がスクロール容器で、
    高さはビューポート内に収める（長いツリーはカード内でスクロール）。 */
-.spirit-catalog-view .sc-detail-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1002; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; overflow: hidden; }
-.spirit-catalog-view .sc-detail-overlay.open { display: flex; animation: scDetailFade 0.2s ease; }
+/* 正中央固定: grid place-items + カード上限 88dvh（上下に余白が見え、中央にあると分かる）。
+   入場は iOS Liquid Glass のスプリング（omega=16, zeta=0.6 相当のオーバーシュート）。 */
+.spirit-catalog-view .sc-detail-overlay { display: none; position: fixed; inset: 0; height: 100dvh; background: rgba(0,0,0,0.45); -webkit-backdrop-filter: blur(8px) saturate(1.6); backdrop-filter: blur(8px) saturate(1.6); z-index: 1002; place-items: center; padding: 16px; box-sizing: border-box; overflow: hidden; }
+.spirit-catalog-view .sc-detail-overlay.open { display: grid; animation: scDetailFade 0.2s ease; }
 @keyframes scDetailFade { from { opacity: 0; } to { opacity: 1; } }
-.spirit-catalog-view .sc-detail-card { width: 100%; max-width: 560px; max-height: calc(100dvh - 32px); overflow-y: auto; overflow-x: hidden; background: var(--sc-bg); box-sizing: border-box; border-radius: var(--sc-r); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
-@media (min-width: 620px) { .spirit-catalog-view .sc-detail-overlay { padding: 24px; } .spirit-catalog-view .sc-detail-card { max-height: calc(100dvh - 48px); } }
+@keyframes scDetailPop { 0% { opacity: 0; transform: translateY(14px) scale(0.92); } 60% { opacity: 1; transform: translateY(-2px) scale(1.015); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+.spirit-catalog-view .sc-detail-overlay.open .sc-detail-card { animation: scDetailPop 0.45s cubic-bezier(0.34, 1.45, 0.64, 1); }
+.spirit-catalog-view .sc-detail-card { width: 100%; max-width: 560px; max-height: min(88dvh, calc(100dvh - 32px)); margin: auto; overflow-y: auto; overflow-x: hidden; background: var(--sc-bg); box-sizing: border-box; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.4), inset 0 1px 1.5px rgba(255,255,255,0.65), inset 0 -1px 1.5px rgba(0,0,0,0.06); }
+@media (min-width: 620px) { .spirit-catalog-view .sc-detail-overlay { padding: 24px; } .spirit-catalog-view .sc-detail-card { max-height: min(88dvh, calc(100dvh - 48px)); } }
+/* Liquid Glass 按压反馈: scale 0.935 + スプリング戻り */
+.spirit-catalog-view .sc-block-btn, .spirit-catalog-view .detail-close, .spirit-catalog-view .sc-confirm-btn { transition: transform 0.45s cubic-bezier(0.34, 1.45, 0.64, 1); }
+.spirit-catalog-view .sc-block-btn:active, .spirit-catalog-view .detail-close:active, .spirit-catalog-view .sc-confirm-btn:active { transform: translateY(1.5px) scale(0.935); transition-duration: 0.12s; }
+@media (prefers-reduced-motion: reduce) {
+  .spirit-catalog-view .sc-detail-overlay.open, .spirit-catalog-view .sc-detail-overlay.open .sc-detail-card { animation: none; }
+  .spirit-catalog-view .sc-block-btn, .spirit-catalog-view .detail-close, .spirit-catalog-view .sc-confirm-btn { transition: none; }
+  .spirit-catalog-view .sc-block-btn:active, .spirit-catalog-view .detail-close:active, .spirit-catalog-view .sc-confirm-btn:active { transform: none; }
+}
 @media (min-width: 900px) { .spirit-catalog-view .sc-detail-card { max-width: 880px; } }
 .spirit-catalog-view .detail-head { background: var(--sc-card); padding: 16px; display: flex; align-items: center; gap: 12px; border-bottom: 0.5px solid var(--sc-sep); position: sticky; top: 0; z-index: 2; }
 .spirit-catalog-view .detail-thumb { width: 56px; height: 56px; border-radius: 14px; overflow: hidden; background: var(--sc-bg); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 26px; }
