@@ -12,7 +12,7 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.28.5',
+    version: '2026.12.28.6',
     title: { ja: 'ウィークリー確認・ビンゴ通知の非表示・次回旅の精霊の予想', en: 'Weekly check, hideable bingo notice, next Traveling Spirit prediction' },
     date: '2026-12-28',
     items: [

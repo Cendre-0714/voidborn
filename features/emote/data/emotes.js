@@ -174,7 +174,7 @@ export const CALLS = [
   { id: 'call_nightbird',  name: '夜鸟叫声',     nameEn: 'Nightbird Call',      file: 'Call-1.webp', col: 9,  row: 0, rows: 1 },
   { id: 'call_jellyfish',  name: '水母叫声',     nameEn: 'Jellyfish Call',      file: 'Call-1.webp', col: 10, row: 0, rows: 1 },
   { id: 'call_manatee',    name: '海牛叫声',     nameEn: 'Manatee Call',        file: 'Call-1.webp', col: 11, row: 0, rows: 1 },
-  { id: 'call_gath_cadet', name: '学员呼唤',     nameEn: 'Humming Scaredy Cadet · Call', img: 'assets/season-gathering/cadet_call.webp', spirit: '哼唱怯懦学员', spiritEn: 'Humming Scaredy Cadet', location: 'Season of Gathering（汇聚季）', dark: true },
+  { id: 'call_gath_cadet', name: '学员呼唤',     nameEn: 'Humming Scaredy Cadet · Call', img: 'assets/season-gathering/cadet_call.webp?v=2', spirit: '哼唱怯懦学员', spiritEn: 'Humming Scaredy Cadet', location: 'Season of Gathering（汇聚季）', dark: true },
 ];
 
 export const STANCES = [
