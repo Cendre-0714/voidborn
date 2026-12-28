@@ -6,7 +6,7 @@
 import { CURRENT_LANG, escapeHtml, pickLang } from '../i18n.js';
 import { zhTr } from '../i18n-zh.js';
 import { navigate } from '../router.js';
-import { collectNotices, markSeen, isSeen } from '../notices.js';
+import { collectNotices, markSeen, isSeen, runNoticeAction } from '../notices.js';
 
 const t = (ja, en) => (CURRENT_LANG === 'en' ? en : (CURRENT_LANG === 'zh' ? zhTr(ja) : ja));
 let overlayEl = null;
@@ -31,13 +31,16 @@ export function open() {
   document.body.appendChild(overlayEl);
   overlayEl.querySelector('#noticeCloseBtn').addEventListener('click', close);
   overlayEl.addEventListener('click', e => {
+    const act = e.target.closest('[data-notice-action]');
+    if (act) { runNoticeAction(act.dataset.noticeAction, act.dataset.noticeArg || ''); open(); return; }
     const btn = e.target.closest('[data-notice-route]');
     if (!btn) return;
     close();
     navigate(btn.dataset.noticeRoute, btn.dataset.noticeSub || '');
   });
   requestAnimationFrame(() => overlayEl && overlayEl.classList.add('open'));
-  if (list.length) markSeen(list.map(n => n.id));
+  const seenIds = list.filter(n => !n.keepUnseen).map(n => n.id);
+  if (seenIds.length) markSeen(seenIds);
   fillWishNames(list);
 }
 
@@ -53,6 +56,7 @@ function itemHtml(n, isNew) {
       <div class="notice-title">${isNew ? `<span class="notice-dot" aria-label="${t('新着', 'New')}"></span>` : ''}${escapeHtml(n.title)}</div>
       <div class="notice-body">${lines}</div>
       ${n.wishItems && n.wishItems.length ? `<div class="notice-wish" data-wish='${escapeHtml(JSON.stringify(n.wishItems))}'></div>` : ''}
+      ${(n.actions || []).map(a => `<button type="button" class="notice-go" data-notice-action="${escapeHtml(a.action)}"${a.arg ? ` data-notice-arg="${escapeHtml(a.arg)}"` : ''}>${escapeHtml(a.label)}</button>`).join('')}
       ${n.route ? `<button type="button" class="notice-go" data-notice-route="${escapeHtml(n.route)}"${n.sub ? ` data-notice-sub="${escapeHtml(n.sub)}"` : ''}>${escapeHtml(n.routeLabel || t('開く', 'Open'))}<svg class="inline-icon" width="13" height="13"><use href="#i-chevron-right"/></svg></button>` : ''}
     </div>
   </li>`;

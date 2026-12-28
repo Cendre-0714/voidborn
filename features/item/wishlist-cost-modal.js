@@ -332,7 +332,7 @@ function render() {
       <label><svg class="inline-icon" width="17" height="17"><use href="#i-candle"/></svg> ${pickLang('Owned Candles', '所持キャンドル')}
         <input type="number" id="wcmOwnCandle" data-own-currency min="0" value="${numInputVal(own.candle)}">
       </label>
-      <label><svg class="inline-icon" width="17" height="17"><use href="#i-star"/></svg> ${pickLang('Owned Season Candles', '所持星のキャンドル')}
+      <label><svg class="inline-icon" width="17" height="17"><use href="#i-star"/></svg> ${pickLang('Owned Star Candles', '所持星のキャンドル')}
         <input type="number" id="wcmOwnStarCandle" data-own-currency min="0" value="${numInputVal(own.starCandle)}">
       </label>
       <label><svg class="inline-icon" width="17" height="17"><use href="#i-heart"/></svg> ${pickLang('Owned Hearts', '所持ハート')}
@@ -344,7 +344,7 @@ function render() {
       <div class="wcm-total-row"><span><svg class="inline-icon" width="17" height="17"><use href="#i-candle"/></svg> ${pickLang('Candles needed', '必要キャンドル合計')}</span><b>${totals.sumCandle.toLocaleString()}</b></div>
       <div class="wcm-total-row"><span class="wcm-total-sub">${pickLang('Still short', 'あと')}</span>
         <b class="${lackCandle > 0 ? 'lack' : 'enough'}">${lackCandle > 0 ? lackCandle.toLocaleString() + (pickLang('', ' 本')) : (pickLang('Enough! ', '足りています ')) + '<svg class="inline-icon" width="14" height="14"><use href="#i-check"/></svg>'}</b></div>
-      <div class="wcm-total-row"><span><svg class="inline-icon" width="17" height="17"><use href="#i-star"/></svg> ${pickLang('Season Candles needed', '必要星のキャンドル合計')}</span><b>${totals.sumStarCandle.toLocaleString()}</b></div>
+      <div class="wcm-total-row"><span><svg class="inline-icon" width="17" height="17"><use href="#i-star"/></svg> ${pickLang('Star Candles needed', '必要星のキャンドル合計')}</span><b>${totals.sumStarCandle.toLocaleString()}</b></div>
       <div class="wcm-total-row"><span class="wcm-total-sub">${pickLang('Still short', 'あと')}</span>
         <b class="${lackStarCandle > 0 ? 'lack' : 'enough'}">${lackStarCandle > 0 ? lackStarCandle.toLocaleString() + (pickLang('', ' 本')) : (pickLang('Enough! ', '足りています ')) + '<svg class="inline-icon" width="14" height="14"><use href="#i-check"/></svg>'}</b></div>
       <div class="wcm-total-row"><span><svg class="inline-icon" width="17" height="17"><use href="#i-heart"/></svg> ${pickLang('Hearts needed', '必要ハート合計')}</span><b>${totals.sumHeart.toLocaleString()}</b></div>

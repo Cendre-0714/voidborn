@@ -18,6 +18,8 @@ import {
 import * as sidePanels from './side-panels.js';
 import { getActiveTheme, wipeWallpapers, PRESETS, sameLook } from '../theme.js';
 import { ROUTES } from '../router-registry.js';
+import { bingoNoticeHidden, setBingoNoticeHidden } from '../notices.js';
+import { weeklyCheckEnabled, setWeeklyCheckEnabled } from '../weekly-check.js';
 
 function t(ja, en) { return CURRENT_LANG === 'en' ? en : (CURRENT_LANG === 'zh' ? zhTr(ja) : ja); }
 
@@ -123,6 +125,18 @@ function renderMain() {
           <input type="checkbox" id="settingsShowTitlesCheckbox"${getShowTitlesEnabled() ? ' checked' : ''}>
         </label>
       </div>
+      <div class="settings-row">
+        <span>${t('週替わりビンゴのお知らせ', 'Weekly bingo notice')}</span>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" id="settingsBingoNoticeCheckbox"${!bingoNoticeHidden() ? ' checked' : ''}>
+        </label>
+      </div>
+      <div class="settings-row">
+        <span>${t('毎週水曜のウィークリー確認', 'Wednesday weekly check')}</span>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" id="settingsWeeklyCheckCheckbox"${weeklyCheckEnabled() ? ' checked' : ''}>
+        </label>
+      </div>
       <div class="settings-row" style="flex-direction:column;align-items:stretch;gap:8px;">
         <span>${t('データのバックアップ', 'Data Backup')}</span>
         <div style="display:flex;gap:8px;">
@@ -148,6 +162,8 @@ function renderMain() {
   document.getElementById('settingsSideToolsCheckbox').addEventListener('change', e => { setSidePanelEnabled('tools', e.target.checked); sidePanels.sync(); });
   document.getElementById('settingsSideDashCheckbox').addEventListener('change', e => { setSidePanelEnabled('dash', e.target.checked); sidePanels.sync(); });
   document.getElementById('settingsShowTitlesCheckbox').addEventListener('change', e => setShowTitlesEnabled(e.target.checked));
+  document.getElementById('settingsBingoNoticeCheckbox').addEventListener('change', e => setBingoNoticeHidden(!e.target.checked));
+  document.getElementById('settingsWeeklyCheckCheckbox').addEventListener('change', e => setWeeklyCheckEnabled(e.target.checked));
   document.getElementById('settingsExportBtn').addEventListener('click', () => {
     const count = exportAllData();
     document.getElementById('settingsStatus').textContent = t(`書き出しました（${count}件のキー）。`, `Exported (${count} keys).`);

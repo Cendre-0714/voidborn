@@ -205,9 +205,9 @@ export const ITEMS = [
   { id: 'cape_187', img: 'assets/item-icons/showy_merchant_cape_icon-3cd494.webp', nameEn: "Showy Merchant Cape", name: '見せびらかしの商人　ケープ', nameZh: '爱炫耀的商人斗篷', event: '遥かなる真珠の季節', cost: 'free', dye: false, noReprint: false, color: 'ピンク' },
   // ── お洒落な日々（テスト版） ──
   { id: 'cape_188', img: 'assets/fashion-day/purple-cape.png', nameEn: "Style Purple Cape", name: 'スタイル　パープルケープ', nameZh: '时尚紫斗篷', event: 'お洒落な日々', cost: 'free', dye: true, noReprint: false, color: '紫' },
-  { id: 'cape_189', img: 'assets/fashion-day/fluffy-coat.png', nameEn: "Style Fluffy Coat", name: 'スタイル　ふわふわコート', nameZh: '时尚蓬松外套', event: 'お洒落な日々', cost: 'premium', dye: false, noReprint: true, color: '紫' },
   // ── 聖なる星の日々 2026（テスト版） ──
   { id: 'cape_190', img: 'assets/feast-2026/red-cape.png', nameEn: "Winter Red Cape", name: 'ウィンターレッドケープ', nameZh: '冬日红斗篷', event: '聖なる星の日々', cost: 'free', dye: false, noReprint: false, color: '赤' },
+  { id: 'cape_189', img: 'assets/fashion-day/fluffy-coat.png', nameEn: "Style Fluffy Coat", name: 'スタイル　ふわふわコート', nameZh: '时尚蓬松外套', event: 'お洒落な日々', cost: 'premium', dye: false, noReprint: true, color: '紫' },
   { id: 'cape_191', img: 'assets/kfc/cape.png', nameEn: "KFC Collab Cape", name: 'ケンタッキーコラボ　ケープ', nameZh: '肯德基联名斗篷', event: 'ケンタッキーコラボ', cost: 'premium', dye: false, noReprint: true },
   { id: 'cape_192', img: 'assets/collab/kizuna-cn-cape.png', nameEn: "Kizuna AI China Cape", name: '中国キズナアイ　ケープ', nameZh: '中国绊爱斗篷', event: '中国キズナアイコラボ', cost: 'premium', dye: false, noReprint: true },
   { id: 'cape_193', img: 'assets/collab/qingshan-cape.png', nameEn: "Qingshan Luotuo Cape", name: '青衫落拓　ケープ', nameZh: '青衫落拓斗篷', event: '絵夢節（国服・限定）', cost: 'premium', dye: true, noReprint: false },

@@ -28,12 +28,12 @@ export const ITEMS = [
   { id: 'head_accessory_018', img: 'assets/item-icons/days_of_colors_dark_rainbow_earring_icon_morybel_0146-c7e4a7.webp', nameEn: "Dark Rainbow Earrings", name: '月虹イヤリング', nameZh: '月虹耳环', event: '彩なす日々', cost: 'premium', dye: false, noReprint: false },
   { id: 'head_accessory_019', img: 'assets/item-icons/sunlight_helios_hoops_icon-e53440.webp', nameEn: "Sunlight Helios Hoops", name: '陽光ヘリオスフープ', nameZh: '阳光赫利俄斯耳环', event: '陽光の日々', cost: 'premium', dye: false, noReprint: false },
   { id: 'head_accessory_020', img: 'assets/item-icons/moonlight_earrings_icon-c93daa.webp', nameEn: "Moonlight Earrings", name: '月灯りイヤリング', nameZh: '月光耳环', event: '月灯りの日々', cost: 'premium', dye: false, noReprint: false },
+  { id: 'head_accessory_025', img: 'assets/item-icons/moonlight_ears_icon-60359f.webp', nameEn: "Moonlight Ears", name: '月灯りの耳', nameZh: '月光之耳', event: '月灯りの日々', cost: 'free', dye: false, noReprint: false },  // チケット16枚
   { id: 'head_accessory_021', img: 'assets/item-icons/icon_2021_mischief_headpiece-0bab09.webp', nameEn: "Mischief Withered Antlers", name: 'いたずら枯れ木角', nameZh: '顽皮枯木角', event: 'いたずらな日々', cost: 'premium', dye: false, noReprint: false },
   { id: 'head_accessory_022', img: 'assets/item-icons/icon_hair_feast_antlers-9da4f4.webp', nameEn: "Days of Feast Horns", name: '聖なる飾り角', nameZh: '宴会饰角', event: '聖なる星の日々', cost: 'premium', dye: true, noReprint: false },
   { id: 'head_accessory_022b', img: 'assets/collab/sunflower-earrings.png', nameEn: "Bloom Sunflower Studs", name: '花笑むひまわり耳飾り', nameZh: '花开向日葵耳钉', event: '花笑む日々', cost: 'premium', dye: false, noReprint: false },
   { id: 'head_accessory_023', img: 'assets/item-icons/charming_creature_head_accessory_icon-72c81b.webp', nameEn: "Charming Creature Head Accessory", name: '自然のフィンイヤー', nameZh: '自然鳍耳', event: '自然の日々', cost: 'premium', dye: false, noReprint: false },
   { id: 'head_accessory_024', img: 'assets/item-icons/festival_earrings_icon-624c11.webp', nameEn: "Festival Earrings", name: '花火大会耳飾り', nameZh: '花火大会耳饰', event: '花鳥花火大会', cost: 'free', dye: true, noReprint: false },
-  { id: 'head_accessory_025', img: 'assets/item-icons/moonlight_ears_icon-60359f.webp', nameEn: "Moonlight Ears", name: '月灯りの耳', nameZh: '月光之耳', event: '月灯りの日々', cost: 'free', dye: false, noReprint: false },  // チケット16枚
   // ── お洒落な日々（テスト版） ──
   // ── 聖なる星の日々 2026（テスト版） ──
   { id: 'head_accessory_027', img: 'assets/feast-2026/wondrous-snowflake.png', nameEn: "Wondrous Winter Snowflake", name: 'ワンダラスウィンタースノーフレーク', nameZh: '奇妙的冬日雪花', event: '聖なる星の日々', cost: 'premium', dye: false, noReprint: true },

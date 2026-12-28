@@ -70,6 +70,7 @@ export const ITEMS = [
   { id: 'outfit_055', img: 'assets/item-icons/sunlight_sun_dress_icon-87d893.webp', nameEn: "Sunlight Sun Dress", name: '陽光のサンドレス', nameZh: '阳光连衣裙', event: '陽光の日々', cost: 'premium', dye: true, noReprint: false, type: 'outfit' },
   { id: 'outfit_111', img: 'assets/item-icons/sunlight_diver_wetsuit_icon-dff4bb.webp', nameEn: "Sunlight Diving Suit", name: '陽光ダイビングスーツ', nameZh: '阳光潜水服', event: '陽光の日々', cost: 'premium', dye: true, noReprint: false, type: 'outfit' },
   { id: 'outfit_056', img: 'assets/item-icons/moonlight_frock_icon-03c7a2.webp', nameEn: "Moonlight Frock", name: '月灯りの衣', nameZh: '月光长衣', event: '月灯りの日々', cost: 'premium', dye: true, noReprint: false, type: 'outfit' },
+  { id: 'outfit_112', img: 'assets/item-icons/moonlight_trousers_icon-cf7a30.webp', nameEn: "Moonlight Trousers", name: '月灯りトラウザーズ', nameZh: '月光长裤', event: '月灯りの日々', cost: 'free', dye: true, noReprint: false, type: 'outfit' },  // チケット46枚
   { id: 'outfit_057', img: 'assets/item-icons/style_wide_leg_jeans_icon_credit_morybel-b006fb.webp', nameEn: "Style Wide-Leg Jeans", name: 'お洒落ワイドデニム', nameZh: '时尚阔腿牛仔裤', event: 'お洒落な日々', cost: 'premium', dye: true, noReprint: false, type: 'outfit' },
   { id: 'outfit_058', img: 'assets/item-icons/style_dazzling_dress_icon-2dd99d.webp', nameEn: "Style Dazzling Dress", name: 'お洒落キラメキドレス', nameZh: '时尚闪耀礼服', event: 'お洒落な日々', cost: 'free', dye: true, noReprint: false, type: 'outfit' },
   { id: 'outfit_059', img: 'assets/item-icons/style_dapper_suit_icon-fd38fb.webp', nameEn: "Style Dapper Suit", name: 'お洒落スタイリッシュスーツ', nameZh: '时尚礼服套装', event: 'お洒落な日々', cost: 'premium', dye: true, noReprint: false, type: 'outfit' },
@@ -84,7 +85,6 @@ export const ITEMS = [
   { id: 'outfit_067', img: 'assets/item-icons/charming_creature_outfit_icon-2a8489.webp', nameEn: "Charming Creature Outfit", name: '自然のティアードドレス', nameZh: '自然层叠裙', event: '自然の日々', cost: 'premium', dye: true, noReprint: false, type: 'outfit' },
   { id: 'outfit_113', img: 'assets/item-icons/old_angler_outfit_icon-81553a.webp', nameEn: "Old Angler Outfit", name: '老いた漁師　アウトフィット', nameZh: '老渔夫服装', event: '遥かなる真珠の季節', cost: 'free', dye: true, noReprint: false, type: 'outfit' },
   { id: 'outfit_114', img: 'assets/item-icons/cuddly_rolling_child_outfit_icon-1bf7ae.webp', nameEn: "Cuddly Rolling Child Outfit", name: '転げまわる幼子　アウトフィット', nameZh: '翻滚幼童服装', event: '遥かなる真珠の季節', cost: 'free', dye: true, noReprint: false, type: 'outfit' },
-  { id: 'outfit_112', img: 'assets/item-icons/moonlight_trousers_icon-cf7a30.webp', nameEn: "Moonlight Trousers", name: '月灯りトラウザーズ', nameZh: '月光长裤', event: '月灯りの日々', cost: 'free', dye: true, noReprint: false, type: 'outfit' },  // チケット46枚
   { id: 'outfit_068', img: 'assets/item-icons/mimi_4117_04_boogie_kid_pants-2a70ae.webp', nameEn: "Boogie Kid Outfit", name: '音と舞う幼子　服', nameZh: '随乐舞动的孩子服装', event: '想いを編む季節', cost: 'free', dye: true, noReprint: false, type: 'onesie' },
   { id: 'outfit_069', img: 'assets/item-icons/troupe_greeter_icon_pants-15e437.webp', nameEn: "Troupe Greeter Outfit", name: '一座の進行役　服', nameZh: '剧团迎宾服装', event: 'リズムが弾ける季節', cost: 'free', dye: true, noReprint: false, type: 'onesie' },
   { id: 'outfit_070', img: 'assets/item-icons/mimi_4117_05_troupe_juggler_pants-366941.webp', nameEn: "Troupe Juggler Outfit", name: '一座の曲芸師　服', nameZh: '剧团杂技师服装', event: 'リズムが弾ける季節', cost: 'free', dye: true, noReprint: false, type: 'onesie' },
@@ -130,6 +130,7 @@ export const ITEMS = [
   { id: 'outfit_110', img: 'assets/item-icons/fortune_pleated_dress_icon-0374a2.webp', nameEn: "Fortune Pleated Dress", name: '来福ひだ付き装束', nameZh: '福运褶皱长裙', event: '来福の日々', cost: 'premium', dye: true, noReprint: false, type: 'onesie' },  // ¥1,300
   { id: 'outfit_115', img: 'assets/item-icons/showy_merchant_outfit_icon-343663.webp', nameEn: "Showy Merchant Outfit", name: '見せびらかしの商人　アウトフィット', nameZh: '爱炫耀的商人服装', event: '遥かなる真珠の季節', cost: 'free', dye: true, noReprint: false, type: 'onesie' },
   { id: 'outfit_116', img: 'assets/item-icons/wrestling_sailor_outfit_icon-767860.webp', nameEn: "Wrestling Sailor Outfit", name: '腕っぷし自慢の船乗り　アウトフィット', nameZh: '力大无穷的船员服装', event: '遥かなる真珠の季節', cost: 'free', dye: true, noReprint: false, type: 'onesie' },
+  { id: 'outfit_145', img: 'assets/items-extra/sunflower-dress.webp', nameEn: "Sunflower Dress", name: 'ひまわりドレス', nameZh: '向日葵连衣裙', event: 'ロイヤリティクラブ', cost: 'premium', dye: true, noReprint: false },
   // ── お洒落な日々（テスト版） ──
   // ── 聖なる星の日々 2026（テスト版） ──
   { id: 'outfit_121', img: 'assets/kfc/outfit-dress.png', nameEn: "KFC Collab Dress", name: 'ケンタッキーコラボ　ドレス', nameZh: '肯德基联名礼服', event: 'ケンタッキーコラボ', cost: 'premium', dye: false, noReprint: true },
@@ -140,7 +141,6 @@ export const ITEMS = [
   { id: 'outfit_126', img: 'assets/collab/hailing-outfit.png', nameEn: "Hai Ling Outfit", name: '海霊　ドレス', nameZh: '海灵礼服', event: '海洋節（国服・限定）', cost: 'premium', dye: false, noReprint: false },
   { id: 'outfit_127', img: 'assets/collab/langjun-dress.png', nameEn: "Langjun New Year Dress", name: '琅駿啓歳　ドレス', nameZh: '琅骏启岁礼服', event: '来福の日々', cost: 'premium', dye: false, noReprint: false },
   { id: 'outfit_128', img: 'assets/items-extra/feast-attire-trousers.webp', nameEn: "Feast Attire Trousers", name: '聖なる正装ズボン', nameZh: '盛宴礼服长裤', event: '聖なる星の日々' },
-  { id: 'outfit_145', img: 'assets/items-extra/sunflower-dress.webp', nameEn: "Sunflower Dress", name: 'ひまわりドレス', nameZh: '向日葵连衣裙', event: 'ロイヤリティクラブ', cost: 'premium', dye: true, noReprint: false },
   { id: 'outfit_146', img: 'assets/items-extra/feast-coat.webp', nameEn: "Feast Coat", name: '聖なるコート', nameZh: '盛宴外套', event: '聖なる星の日々' },
   { id: 'outfit_147', img: 'assets/sky-icons/CharSkyKid_Body_IvoryOveralls.png', nameEn: "Ivory Overalls", name: 'アイボリーのオーバーオール', nameZh: '象牙白背带裤', event: 'パティスリーカフェの日々' },
   { id: 'outfit_148', img: 'assets/sky-icons/CharSkyKid_Body_FeastAttireTrousers.png', nameEn: "Feast Pink Overalls", name: '聖なるピンクオーバーオール', nameZh: '盛宴粉色背带裤', event: '聖なる星の日々' },

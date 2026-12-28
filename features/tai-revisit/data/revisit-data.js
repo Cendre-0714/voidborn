@@ -11,4 +11,6 @@ export const NEVER_REVISITED_DATA = [{"nameJa":"神聖な祖たる賢者","nameE
 
 // 公式発表前の「最有力候補」来訪（上游 tai-hub 同步）。確定したら visits へ移す。
 // 引っ込み思案な読書家（2026-12-17〜12-21）は 2026-12-15 上游確定、visits へ移動済み。
-export const PREDICTED_VISITS = [];
+export const PREDICTED_VISITS = [
+  { nameJa: '祝祭の旋舞家', date: '2026-12-31', endDate: '2027-01-04', type: 'TS', confirmDate: '2026-12-30' },
+];

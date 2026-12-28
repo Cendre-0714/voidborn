@@ -21,6 +21,7 @@ import { CURRENT_SEASON, EVENT_SCHEDULE, NEXT_UPDATE, REVISIT_SPIRIT_SCHEDULES }
 import { loadFriendsDoc, upcomingAnniversaries } from '../features/friends/friends-state.js';
 import { hasBingoData, loadBingo, weekKeyAt } from '../features/bingo/bingo-state.js';
 import { titleTotals, titlesSeenCount } from './titles.js';
+import { weeklyCheckPending, answerWeeklyCheck } from './weekly-check.js';
 
 const t = (ja, en) => (CURRENT_LANG === 'en' ? en : (CURRENT_LANG === 'zh' ? zhTr(ja) : ja));
 const DAY = 86400000;
@@ -52,6 +53,26 @@ export function markSeen(ids) {
   ids.forEach(id => set.add(id));
   try { localStorage.setItem(nsKey(SEEN_KEY), JSON.stringify([...set].slice(-300))); } catch (e) { /* noop */ }
   notifyChanged();
+}
+
+/* ── 週替わりビンゴ通知の「表示しない」（表示設定で戻せる） ── */
+const BINGO_HIDDEN_KEY = 'bingoNoticeHidden_v1';
+export function bingoNoticeHidden() {
+  try { return localStorage.getItem(nsKey(BINGO_HIDDEN_KEY)) === '1'; } catch (e) { return false; }
+}
+export function setBingoNoticeHidden(hidden) {
+  try {
+    if (hidden) localStorage.setItem(nsKey(BINGO_HIDDEN_KEY), '1');
+    else localStorage.removeItem(nsKey(BINGO_HIDDEN_KEY));
+  } catch (e) { /* noop */ }
+  notifyChanged();
+}
+
+/* ── 通知内の操作ボタン（ビンゴ非表示・ウィークリー確認） ── */
+export function runNoticeAction(action, arg) {
+  if (action === 'hide-bingo') setBingoNoticeHidden(true);
+  else if (action === 'weekly-done') { answerWeeklyCheck('done', arg); notifyChanged(); }
+  else if (action === 'weekly-skip') { answerWeeklyCheck('skip', arg); notifyChanged(); }
 }
 
 // ドックのバッジなど、件数を表示している所へ「変わったかも」を知らせる
@@ -133,7 +154,7 @@ export function collectNotices(nowDate = new Date()) {
     if (start && now < start && start - now <= 7 * DAY) {
       out.push({ id: `season-start:${CURRENT_SEASON.name}`, icon: 'i-sparkle', tone: 'warm', priority: 1, sortAt: start, title: t(`「${CURRENT_SEASON.name}」がもうすぐ始まります`, `${CURRENT_SEASON.name} starts soon`), body: t(`${fmtDate(start)}から`, `From ${fmtDate(start)}`), route: 'spirit-catalog', routeLabel: t('精霊ツリー管理', 'Spirit trees') });
     } else if ((!start || now >= start) && now < end && end - now <= 7 * DAY) {
-      out.push({ id: `season-end:${CURRENT_SEASON.name}`, icon: 'i-warning', tone: 'warm', priority: 1, sortAt: end, title: t(`「${CURRENT_SEASON.name}」がまもなく終わります`, `${CURRENT_SEASON.name} ends soon`), body: t(`終了まで${daysLeftText(end - now)}（${fmtDate(end)}まで）。季節のキャンドルや残りのアイテムを確かめておきましょう`, `Ends in ${daysLeftText(end - now)}. Check your season candles and remaining items.`), route: 'star-candle', routeLabel: t('星のキャンドル計算機', 'Star candle calculator') });
+      out.push({ id: `season-end:${CURRENT_SEASON.name}`, icon: 'i-warning', tone: 'warm', priority: 1, sortAt: end, title: t(`「${CURRENT_SEASON.name}」がまもなく終わります`, `${CURRENT_SEASON.name} ends soon`), body: t(`終了まで${daysLeftText(end - now)}（${fmtDate(end)}まで）。季節のキャンドルや残りのアイテムを確かめておきましょう`, `Ends in ${daysLeftText(end - now)}. Check your season candles and remaining items.`), route: 'spirit-catalog', routeLabel: t('精霊ツリー管理', 'Spirit trees') });
     }
   }
 
@@ -167,12 +188,29 @@ export function collectNotices(nowDate = new Date()) {
     out.push({ id: `anniv:${a.key}`, icon: 'i-heart', tone: 'pink', priority: a.inDays === 0 ? 0 : 1, sortAt: a.date, title, body: whenTxt, route: 'friends', routeLabel: t('フレンド記念日', 'Friend anniversaries') });
   });
 
-  // 週替わりビンゴ
-  if (hasBingoData()) {
+  // 週替わりビンゴ（「表示しない」を選んだ人は出さない。表示設定で戻せる）
+  if (hasBingoData() && !bingoNoticeHidden()) {
     const key = weekKeyAt(now.getTime());
     const b = loadBingo();
     if (!b.week || b.week.key !== key) {
-      out.push({ id: `bingo:${key}`, icon: 'i-grid', tone: 'plain', priority: 3, sortAt: now, title: t('今週のビンゴが始まりました', 'A new weekly bingo has started'), body: t('新しいお題がそろっています', 'New prompts are ready'), route: 'daily-check', sub: 'bingo', routeLabel: t('週替わりビンゴ', 'Weekly bingo') });
+      out.push({ id: `bingo:${key}`, icon: 'i-grid', tone: 'plain', priority: 3, sortAt: now, title: t('今週のビンゴが始まりました', 'A new weekly bingo has started'), body: t('新しいお題がそろっています', 'New prompts are ready'), route: 'daily-check', sub: 'bingo', routeLabel: t('週替わりビンゴ', 'Weekly bingo'), actions: [{ action: 'hide-bingo', label: t('表示しない', 'Hide') }] });
+    }
+  }
+
+  // 毎週水曜のウィークリー確認（未回答の間は既読にせずバッジを付け続ける）
+  {
+    const w = weeklyCheckPending(now.getTime());
+    if (w) {
+      out.push({
+        id: `weekly:${w.key}`, icon: 'i-calendar', tone: 'plain', priority: 2, sortAt: w.start, keepUnseen: true,
+        title: t('今週のウィークリー確認', 'Weekly check'),
+        body: t('原罪の転生・染料交換所・巣づくり工房の週替わりは済ませましたか？（染料交換所と巣づくり工房のリセットは金曜です）',
+          'Done with this week\'s Eden rebirth, dye exchange and Nesting Workshop rotation? (Dye exchange and the workshop reset on Friday.)'),
+        actions: [
+          { action: 'weekly-done', arg: w.key, label: t('やった', 'Done') },
+          { action: 'weekly-skip', arg: w.key, label: t('やらない', 'Skip') },
+        ],
+      });
     }
   }
 
@@ -204,6 +242,6 @@ export function collectNotices(nowDate = new Date()) {
 
 export function unseenCount(now = new Date()) {
   const seen = seenSet();
-  return collectNotices(now).filter(n => !seen.has(n.id)).length;
+  return collectNotices(now).filter(n => n.keepUnseen || !seen.has(n.id)).length;
 }
 export function isSeen(id) { return seenSet().has(id); }

@@ -118,6 +118,7 @@ export const ITEMS = [
   { id: 'mask_108', img: 'assets/item-icons/days_of_treasure_mask_icon-d12de9.webp', nameEn: "Treasure Seeker's Bounty Mask", name: 'トレジャーハンターの眼帯', nameZh: '寻宝者眼罩', event: '宝探しの日々', cost: 'premium', dye: true, noReprint: false },
   { id: 'mask_109', img: 'assets/item-icons/fortune_horse_mask_icon-64b7c2.webp', nameEn: "Fortune Horse Mask", name: '来福の午マスク', nameZh: '福运午马面具', event: '来福の日々', cost: 'free', dye: true, noReprint: false },
   { id: 'mask_114', img: 'assets/item-icons/sunlight_snorkel_mask_icon-3aa85b.webp', nameEn: "Sunlight Snorkel Mask", name: '陽光シュノーケルマスク', nameZh: '阳光浮潜面罩', event: '陽光の日々', cost: 'free', dye: false, noReprint: false },
+  { id: 'mask_116', img: 'assets/item-icons/moonlight_floral_veil_icon-3cab39.webp', nameEn: "Moonlight Veil", name: '月灯りベール', nameZh: '月光面纱', event: '月灯りの日々', cost: 'premium', dye: false, noReprint: false },
   { id: 'mask_115', img: 'assets/item-icons/feathery_lash_mask_icon-54f2f4.webp', nameEn: "Feathery Lash Mask", name: '羽まつげのマスク', nameZh: '白色睫毛面具（羽睫面具）', event: '夏のキャンプ（国際服）／児童節・回帰童真礼包（国服）', cost: 'premium', dye: false, noReprint: false },
   { id: 'mask_110', img: 'assets/item-icons/sparrow_mask_icon-608188.webp', nameEn: "Sparrow Mask", name: 'すずめマスク', nameZh: '麻雀面具', event: '花鳥花火大会', cost: 'premium', dye: false, noReprint: false },
   { id: 'mask_111', img: 'assets/item-icons/journey_pack_mask_icon_morybel_0146-3972ce.webp', nameEn: "Journey Mask", name: '風ノ旅ビトパック', nameZh: '风之旅人面具', event: '風ノ旅ビトパック', cost: 'premium', dye: false, noReprint: false },
@@ -125,7 +126,6 @@ export const ITEMS = [
   { id: 'mask_113', img: 'assets/item-icons/proudvictor_3-55f666.webp', nameEn: "Proud Victor Mask", name: '誇り高き勝者　マスク', nameZh: '骄傲胜者面具', event: '恒常精霊', cost: 'free', dye: false, noReprint: false },
   { id: 'mask_117', img: 'assets/item-icons/old_angler_mask_icon-9baf92.webp', nameEn: "Old Angler Mask", name: '老いた漁師　マスク', nameZh: '老渔夫面具', event: '遥かなる真珠の季節', cost: 'free', dye: true, noReprint: false },
   { id: 'mask_118', img: 'assets/item-icons/cuddly_rolling_child_mask_icon-8a8b57.webp', nameEn: "Cuddly Rolling Child Mask", name: '転げまわる幼子　マスク', nameZh: '翻滚幼童面具', event: '遥かなる真珠の季節', cost: 'free', dye: false, noReprint: false },
-  { id: 'mask_116', img: 'assets/item-icons/moonlight_floral_veil_icon-3cab39.webp', nameEn: "Moonlight Veil", name: '月灯りベール', nameZh: '月光面纱', event: '月灯りの日々', cost: 'premium', dye: false, noReprint: false },
   // ── お洒落な日々（テスト版） ──
   { id: 'mask_119', img: 'assets/fashion-day/mask.png', nameEn: "Style Mask", name: 'スタイル　仮面', nameZh: '时尚假面', event: 'お洒落な日々', cost: 'free', dye: true, noReprint: false },
   { id: 'mask_120', img: 'assets/kfc/mask.png', nameEn: "KFC Collab Mustache Mask", name: 'ケンタッキーコラボ　マスク', nameZh: '肯德基联名胡须面具', event: 'ケンタッキーコラボ', cost: 'premium', dye: false, noReprint: true },
