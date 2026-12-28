@@ -811,7 +811,7 @@ export function itemDisplayName(n, spirit) {
    (spirit-catalog-view.jsが注入)を指す）
    ================================================================ */
 export const NODE_TYPE_ICON = {
-  Call: 'sc-i-bell', Cape: 'i-hanger', Emote: 'i-person', FaceAccessory: 'sc-i-glasses',
+  Call: 'sc-i-call', Cape: 'i-hanger', Emote: 'i-person', FaceAccessory: 'sc-i-glasses',
   Furniture: 'sc-i-sofa', Hair: 'sc-i-scissors', HairAccessory: 'sc-i-ribbon', HeadAccessory: 'sc-i-hat',
   Held: 'sc-i-balloon', Mask: 'i-masks', Music: 'i-music-note', Necklace: 'sc-i-necklace',
   Outfit: 'i-hanger', OutfitShoes: 'i-hanger', Prop: 'sc-i-flower', Quest: 'sc-i-scroll', Shoes: 'sc-i-shoe',

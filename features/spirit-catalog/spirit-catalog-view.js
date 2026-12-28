@@ -152,6 +152,7 @@ function injectStylesheet() {
 // （共有ファイルは編集しない）。中身は元のspirit-catalog/index.html自身の
 // スプライト定義そのまま。
 const LOCAL_SPRITE_HTML = `<svg id="${ICON_SPRITE_ID}" style="position:absolute;width:0;height:0;overflow:hidden;" aria-hidden="true"><defs>
+<symbol id="sc-i-call" viewBox="0 0 24 24"><path d="M4.5 8.5a5 5 0 0 0 0 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M8 6a8.5 8.5 0 0 0 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M13.5 9.5c1.8-2.2 4.6-2.6 6.5-1-.6 2.3-2.8 3.9-5.5 3.9l-1.6 2.4c-.5.7-1.6.3-1.5-.5l.3-2.3c-.9-.7-.7-2 .3-2.5Z"/></symbol>
 <symbol id="sc-i-bell" viewBox="0 0 24 24"><path d="M12 3.2a1.3 1.3 0 0 0-1.3 1.3v.4C8.6 5.5 7 7.8 7 10.4V14l-1.8 2.8h13.6L17 14v-3.6c0-2.6-1.6-4.9-3.7-5.5v-.4A1.3 1.3 0 0 0 12 3.2Z"/><path d="M9.8 18.3a2.2 2.2 0 0 0 4.4 0"/></symbol>
 <symbol id="sc-i-glasses" viewBox="0 0 24 24"><g transform="translate(12 12) scale(1.094) translate(-12 -12)"><circle cx="6.5" cy="14" r="3.2"/><circle cx="17.5" cy="14" r="3.2"/><path d="M9.7 14h4.6M3 12l1-2h2M21 12l-1-2h-2"/></g></symbol>
 <symbol id="sc-i-sofa" viewBox="0 0 24 24"><g transform="translate(12 12) scale(1.094) translate(-12 -12)"><path d="M5 12V9.5a1.5 1.5 0 0 1 1.5-1.5h11A1.5 1.5 0 0 1 19 9.5V12"/><path d="M3.5 12h17v4a1 1 0 0 1-1 1H4.5a1 1 0 0 1-1-1Z"/><path d="M4.5 17v2M19.5 17v2"/></g></symbol>

@@ -521,3 +521,23 @@
 .spirit-catalog-view .tier-rail { color: var(--sc-text-2); text-shadow: none; }
 .spirit-catalog-view .tier-rail::before { background: var(--sc-sep); }
 .spirit-catalog-view .tier-rail-heart { color: #ff8fab; }
+
+/* 手机窄屏：兑换树三列完整可见（2026-12-28 用户截图只剩一列）。
+   列宽用 1fr 均分可用宽度、节点随屏缩放、网格项允许收缩，
+   杜绝大字号/缓存混版时内容横向溢出被 overflow-x 裁掉。 */
+.spirit-catalog-view .sc-detail-overlay { grid-template-columns: minmax(0, 1fr); }
+.spirit-catalog-view .sc-detail-card, .spirit-catalog-view .detail-body { min-width: 0; }
+.spirit-catalog-view .tier-grid-row.is-cols { grid-template-columns: repeat(var(--tier-cols, 3), minmax(0, 1fr)); width: 100%; max-width: calc(var(--tier-cols, 3) * 96px + (var(--tier-cols, 3) - 1) * 10px); margin-left: auto; margin-right: auto; box-sizing: border-box; }
+.spirit-catalog-view .tier-grid-row.is-cols > * { min-width: 0; }
+.spirit-catalog-view .tier-grid-row .tree-node-wrap { max-width: 100%; }
+.spirit-catalog-view .tier-grid-row .tree-node-label { max-width: 100%; overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .spirit-catalog-view .tier-block { padding-left: 36px; padding-right: 8px; }
+  .spirit-catalog-view .tier-rail { left: 8px; }
+  .spirit-catalog-view .tier-grid-row.is-cols { gap: 6px; }
+  .spirit-catalog-view .tier-grid-row .tree-node { width: min(58px, 17vw); height: min(58px, 17vw); }
+  .spirit-catalog-view .tier-grid-row .tree-node-icon img { width: 82%; height: 82%; }
+  .spirit-catalog-view .tier-grid-row .tree-node-icon svg { width: 66%; height: 66%; }
+  .spirit-catalog-view .tier-grid-row .tree-node-label { font-size: 10.5px; }
+  .spirit-catalog-view .detail-body { padding-left: 10px; padding-right: 10px; }
+}

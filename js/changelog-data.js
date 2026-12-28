@@ -12,10 +12,11 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.28.4',
+    version: '2026.12.28.5',
     title: { ja: 'ウィークリー確認・ビンゴ通知の非表示・次回旅の精霊の予想', en: 'Weekly check, hideable bingo notice, next Traveling Spirit prediction' },
     date: '2026-12-28',
     items: [
+      { type: 'fix', ja: 'スマホの狭い画面で精霊ツリーの3列が欠けて見える問題と、訓練生の「呼喚」アイコンが鈴になっていた問題を直しました。列幅を画面に合わせて均分し、ノードも画面幅に応じて縮みます。呼喚は交換図どおりの音波＋蜂のアイコンに差し替えました。', en: 'Fixed spirit trees losing columns on narrow phone screens (columns now share the available width and nodes scale down), and the Cadet Call icon showing a bell instead of the sound-wave bee icon from the exchange chart.', route: 'spirit-catalog' },
       { type: 'fix', ja: '精霊ツリーの詳細モーダルが画面の正中央に開くよう直しました（カードの高さを画面の88%までにし、上下の余白で中央だと分かるように）。あわせて iOS Liquid Glass 風のスプリング入場アニメーションと、ボタン・カードの按压フィードバック（0.935倍に縮んで弾む）を追加しました。「視差効果を減らす」設定では無効になります。', en: 'Spirit-tree detail modal now opens dead-center (card capped at 88% of screen height so the margins show it is centered), with an iOS Liquid Glass spring entrance and press feedback on buttons/cards (scale 0.935 with a springy return). Disabled under Reduce Motion.', route: 'spirit-catalog' },
       { type: 'new', ja: 'お知らせに毎週水曜のウィークリー確認を追加しました。原罪の転生・染料交換所・巣づくり工房の週替わりを済ませたか、水曜（太平洋時間）から確かめます。「やった」でその週は出さず、「やらない」で以後出さなくなります（表示設定で戻せます）。染料交換所と巣づくり工房のリセットは金曜です（tai-hub 追随）。', en: 'Notices now include a Wednesday weekly check: Eden rebirth, dye exchange and Nesting Workshop rotation, checked from Wednesday (Pacific Time). “Done” hides it for the week, “Skip” turns it off (restore in Display Settings). Dye exchange and the workshop reset on Friday. (Following tai-hub.)' },
       { type: 'improve', ja: '今週のビンゴのお知らせに「表示しない」ボタンを付けました。消したあとは表示設定の「週替わりビンゴのお知らせ」で戻せます。季節終了のお知らせのボタンは、星のキャンドル計算機から精霊ツリー管理へ変えました（tai-hub 追随）。', en: 'The weekly bingo notice now has a Hide button; bring it back with “Weekly bingo notice” in Display Settings. The season-ending notice button now opens Spirit Trees instead of the Star Candle calculator. (Following tai-hub.)' },
