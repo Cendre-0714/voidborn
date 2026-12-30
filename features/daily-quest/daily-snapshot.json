@@ -1,27 +1,7 @@
 {
-  "fetched_at": "2026-12-29T10:30:27Z",
+  "fetched_at": "2026-12-30T14:59:12Z",
   "source": "https://raw.githubusercontent.com/VoidCipher3/skydata/main/data.json",
   "task_list": [
-    {
-      "date": "2026-12-29",
-      "quest_id": "",
-      "quest_cn": "在云野中重温一位先灵的记忆"
-    },
-    {
-      "date": "2026-12-29",
-      "quest_id": "",
-      "quest_cn": "收集 30 道烛光"
-    },
-    {
-      "date": "2026-12-29",
-      "quest_id": "",
-      "quest_cn": "在圣域群岛乘坐一只大光鳐"
-    },
-    {
-      "date": "2026-12-29",
-      "quest_id": "",
-      "quest_cn": "拜访圣域群岛上遭受污染的间歇泉"
-    },
     {
       "date": "2026-12-30",
       "quest_id": "",
@@ -41,6 +21,26 @@
       "date": "2026-12-30",
       "quest_id": "",
       "quest_cn": "净化 10 处黑暗腐植"
+    },
+    {
+      "date": "2026-12-31",
+      "quest_id": "",
+      "quest_cn": "和朋友击掌"
+    },
+    {
+      "date": "2026-12-31",
+      "quest_id": "",
+      "quest_cn": "用烛光凝聚成一根蜡烛"
+    },
+    {
+      "date": "2026-12-31",
+      "quest_id": "",
+      "quest_cn": "在下层霞谷赛道捕捉漫游之光"
+    },
+    {
+      "date": "2026-12-31",
+      "quest_id": "",
+      "quest_cn": "在霞谷重温鞠躬季军的记忆"
     }
   ]
 }
