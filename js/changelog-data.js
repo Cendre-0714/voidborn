@@ -12,6 +12,14 @@
    ================================================================ */
 export const CHANGELOG = [
   {
+    version: '2026.12.30.1',
+    title: { ja: '次の旅の精霊が祝祭の旋舞家に確定', en: 'Next Traveling Spirit confirmed: Festival Spin Dancer' },
+    date: '2026-12-30',
+    items: [
+      { type: 'improve', ja: '次の旅の精霊（日本時間 12/31 17:00〜1/4 16:59）が「祝祭の旋舞家」に確定しました。「最有力候補」の表示を外し、再訪精霊データベースの確定来訪として載せています。アイテム所持管理・ほしいもの計画・お知らせの旅の精霊周期も、この精霊とアイテム（ヘアスタイル・服・設置アイテムの旗）に合わせました（tai-hub 追随）。', en: 'The next Traveling Spirit (Dec 31 17:00 – Jan 4 16:59 JST) is confirmed as the Festival Spin Dancer. The prediction label is removed and the visit is now listed as confirmed in the Returning Spirits Database; the Item Tracker, Wish Plan and notices now follow this spirit and its items (hair, outfit and flag prop). (Following tai-hub.)', route: 'tai-revisit' },
+    ],
+  },
+  {
     version: '2026.12.28.6',
     title: { ja: 'ウィークリー確認・ビンゴ通知の非表示・次回旅の精霊の予想', en: 'Weekly check, hideable bingo notice, next Traveling Spirit prediction' },
     date: '2026-12-28',

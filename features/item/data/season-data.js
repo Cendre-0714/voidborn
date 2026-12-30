@@ -75,19 +75,20 @@ export const REVISIT_SPIRIT_SCHEDULES = [
     // 2週間おきに4日間だけ来る旅の精霊の再訪周期。来訪ごとに違う精霊が来るため、
     // 入れ替わるたびにitemsとanchorStart/anchorEndを直近の実際の来訪に合わせて更新する
     // （intervalDaysは周期そのものなので変更不要）。
-    // 直近の来訪(日本時間 2026-11-19 17:00〜11-23 16:59)は「思慮深き座長」(mask_024＝マスク, portable_item_013＝シロフォン, cape_033＝ケープ)。
+    // 次の来訪(日本時間 2026-12-31 17:00〜2027-01-04 16:59)は「祝祭の旋舞家」（12/30に確定、tai-hub 追随）。
+    // items はヘアスタイル・服・設置アイテムの旗。その前(12-17〜12-21)は「引っ込み思案な読書家」。
     // 🕐 夏時間が11/1に終わったので、日本時間では17:00始まり・16:59終わり。太平洋時間（-08:00）の0:00〜23:59:59で書いておくと、
     //    3月に夏時間へ戻った後の周期も自動で16:00始まりに戻る（周期は太平洋時間の壁時計で数えるため）。
     // spiritJa/spiritEn はお知らせ（js/notices.js）が「待っている精霊」と照らし合わせるのに使う。精霊が入れ替わったら一緒に更新する
-    spiritJa: '思慮深き座長',
-    spiritEn: 'Thoughtful Director',
+    spiritJa: '祝祭の旋舞家',
+    spiritEn: 'Festival Spin Dancer',
     items: [
-      { catKey: 'mask', id: 'mask_024' },
-      { catKey: 'portable_item', id: 'portable_item_013' },
-      { catKey: 'cape', id: 'cape_033' },
+      { catKey: 'hairstyle', id: 'hairstyle_048' },
+      { catKey: 'outfit', id: 'outfit_071' },
+      { catKey: 'large_placeable', id: 'large_placeable_003' },
     ],
-    anchorStart: '2026-11-19T00:00:00-08:00', // 日本時間 2026/11/19 17:00
-    anchorEnd: '2026-11-22T23:59:59-08:00',   // 日本時間 2026/11/23 16:59:59
+    anchorStart: '2026-12-31T00:00:00-08:00', // 日本時間 2026/12/31 17:00
+    anchorEnd: '2027-01-03T23:59:59-08:00',   // 日本時間 2027/1/4 16:59:59
     intervalDays: 14,
   },
   {
