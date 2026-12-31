@@ -118,3 +118,16 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--fj-accent);outli
   -webkit-line-clamp:unset!important;max-height:none!important;white-space:normal!important}
 .igs-card,.igs-pack{min-width:0}
 @media(max-width:760px){.igs-price{font-size:13.5px!important}}
+
+/* v293 小瑕疵修复 (2026-12-31)：价格不贴卡片右缘 */
+.igs-card,.igs-pack{padding-right:14px!important}
+.igs-pack__meta{flex:1 1 auto;min-width:0;padding-right:4px;box-sizing:border-box}
+.igs-price{max-width:100%;padding-right:6px;box-sizing:border-box;letter-spacing:-.02em}
+.igs-price b{font-size:14.5px!important}
+.igs-card__price{padding-right:6px;box-sizing:border-box;max-width:100%}
+@media(max-width:760px){.igs-price b{font-size:13px!important}.igs-card,.igs-pack{padding-right:12px!important}}
+@media(max-width:760px){
+  .igs-pack__body{flex-direction:column!important}
+  .igs-pack__pic{width:100%!important;height:auto!important;flex:none!important;aspect-ratio:1}
+  .igs-pack__meta{width:100%}
+}

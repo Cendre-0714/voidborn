@@ -101,11 +101,11 @@ const itemEntry = {
   },
   title(sub) {
     if (!sub || sub.startsWith('coord=')) return 'Voidborn';
-    if (sub === 'cost') return pickLang('Cost Calculator - Voidborn', 'コスト集計 - Voidborn');
-    if (sub === 'all') return pickLang('All Items - Voidborn', '全アイテム一覧 - Voidborn');
+    if (sub === 'cost') return CURRENT_LANG === 'zh' ? '花费计算 - Voidborn' : pickLang('Cost Calculator - Voidborn', 'コスト集計 - Voidborn');
+    if (sub === 'all') return CURRENT_LANG === 'zh' ? '全部物品一览 - Voidborn' : pickLang('All Items - Voidborn', '全アイテム一覧 - Voidborn');
     if (sub === 'nesting') return CURRENT_LANG === 'en' ? 'Nesting Workshop Rotation - Voidborn' : CURRENT_LANG === 'zh' ? '筑巢工房 周替一览 - Voidborn' : '巣づくり工房の週替わり - Voidborn';
     const cat = CATEGORY_REGISTRY.find(c => c.key === sub);
-    if (cat) return `${pickLang(cat.nameEn, cat.name)} - Voidborn`;
+    if (cat) return `${CURRENT_LANG === 'zh' && cat.nameZh ? cat.nameZh : pickLang(cat.nameEn, cat.name)} - Voidborn`;
     return 'Voidborn';
   },
 };
@@ -140,7 +140,7 @@ function holdUntilStylesLoaded(container, before) {
 // 動的import()で遅延読み込みし、以後は使い回す。subは常にそのままビューへ渡す
 // （サブルートを持たないビューのmount(container)はJSの仕様上、余分な第2引数を
 // 単に無視するだけなので安全——item以外の全ツールをこの1関数で統一できる）。
-function lazyToolEntry(importFn, nameJa, nameEn) {
+function lazyToolEntry(importFn, nameJa, nameEn, nameZh) {
   let mod = null;
   let token = 0;
   let reveal = () => {};
@@ -174,67 +174,67 @@ function lazyToolEntry(importFn, nameJa, nameEn) {
       reveal(); // CSS待ちで隠したまま別のページへ移るときは、隠したままにしない
       if (mod) mod.unmount();
     },
-    title() { return `${pickLang(nameEn, nameJa)} - Voidborn`; },
+    title() { return `${CURRENT_LANG === 'zh' && nameZh ? nameZh : pickLang(nameEn, nameJa)} - Voidborn`; },
   };
 }
 
 export const ROUTES = {
   item: itemEntry,
-  emote: lazyToolEntry(() => import('../features/emote/emote-view.js'), 'エモート所持率管理', 'Emote Collection Tracker'),
-  share: lazyToolEntry(() => import('../features/share/share-view.js'), '創作物管理ツール', 'Creation Manager'),
-  'tai-nomacan': lazyToolEntry(() => import('../features/tai-nomacan/nomacan-view.js'), 'ノマキャン計算機', 'Candle Calculator'),
-  'tai-nomacan-pro': lazyToolEntry(() => import('../features/tai-nomacan-pro/nomacan-pro-view.js'), 'ノマキャン計算機プロ', 'Candle Calculator Pro'),
-  'star-candle': lazyToolEntry(() => import('../features/star-candle/star-candle-view.js'), '星のキャンドル計算機', 'Star Candle Calculator'),
-  'dye-calc': lazyToolEntry(() => import('../features/dye-calc/dye-calc-view.js'), '染料計算機', 'Dye Calculator'),
-  wings: lazyToolEntry(() => import('../features/wings/wings-view.js'), '光の翼管理', 'Wing Tracker'),
-  companion: lazyToolEntry(() => import('../features/companion/companion-view.js'), '精霊同行ツール', 'Spirit Companion Tool'),
-  'spirit-catalog': lazyToolEntry(() => import('../features/spirit-catalog/spirit-catalog-view.js'), '精霊ツリー管理', 'Spirit Tree Catalog'),
-  'season-calc': lazyToolEntry(() => import('../features/season-calc/season-calc-view.js'), '季節精霊計算機', 'Season Spirit Calculator'),
-  'price-compare': lazyToolEntry(() => import('../features/price-compare/price-compare-view.js'), 'ショップ価格比較', 'Shop Price Compare'),
-  'outfit-catalog': lazyToolEntry(() => import('../features/outfit-catalog/outfit-catalog-view.js'), '衣装図鑑', 'Outfit Catalog'),
-  'friendship-tree': lazyToolEntry(() => import('../features/friendship-tree/friendship-tree-view.js'), 'フレンドツリー', 'Friendship Tree'),
-  'friendship-tree-generator': lazyToolEntry(() => import('../features/friendship-tree-generator/friendship-tree-generator-view.js'), '先祖のフレンドツリー生成', 'Spirit Friendship Tree Generator'),
-  'height': lazyToolEntry(() => import('../features/height/height-view.js'), '身長チェック', 'Height Checker'),
-  'music': lazyToolEntry(() => import('../features/music/music-view.js'), '琴窓', 'Music Piano'),
-  'calendar': lazyToolEntry(() => import('../features/calendar/calendar-view.js'), 'イベントカレンダー', 'Event Calendar'),
-  'calendar-sub': lazyToolEntry(() => import('../features/calendar-sub/calendar-sub-view.js'), 'カレンダー購読', 'Calendar Subscription'),
-  'daily-check': lazyToolEntry(() => import('../features/daily-check/daily-roster-view.js'), 'デイリーチェックシート', 'Daily Checklist'),
+  emote: lazyToolEntry(() => import('../features/emote/emote-view.js'), 'エモート所持率管理', 'Emote Collection Tracker', '动作持有率管理'),
+  share: lazyToolEntry(() => import('../features/share/share-view.js'), '創作物管理ツール', 'Creation Manager', '创作管理工具'),
+  'tai-nomacan': lazyToolEntry(() => import('../features/tai-nomacan/nomacan-view.js'), 'ノマキャン計算機', 'Candle Calculator', '普通蜡烛计算器'),
+  'tai-nomacan-pro': lazyToolEntry(() => import('../features/tai-nomacan-pro/nomacan-pro-view.js'), 'ノマキャン計算機プロ', 'Candle Calculator Pro', '普通蜡烛计算器Pro'),
+  'star-candle': lazyToolEntry(() => import('../features/star-candle/star-candle-view.js'), '星のキャンドル計算機', 'Star Candle Calculator', '升华蜡烛计算器'),
+  'dye-calc': lazyToolEntry(() => import('../features/dye-calc/dye-calc-view.js'), '染料計算機', 'Dye Calculator', '染料计算器'),
+  wings: lazyToolEntry(() => import('../features/wings/wings-view.js'), '光の翼管理', 'Wing Tracker', '光之翼管理'),
+  companion: lazyToolEntry(() => import('../features/companion/companion-view.js'), '精霊同行ツール', 'Spirit Companion Tool', '先祖同行工具'),
+  'spirit-catalog': lazyToolEntry(() => import('../features/spirit-catalog/spirit-catalog-view.js'), '精霊ツリー管理', 'Spirit Tree Catalog', '先祖树管理'),
+  'season-calc': lazyToolEntry(() => import('../features/season-calc/season-calc-view.js'), '季節精霊計算機', 'Season Spirit Calculator', '季节先祖计算器'),
+  'price-compare': lazyToolEntry(() => import('../features/price-compare/price-compare-view.js'), 'ショップ価格比較', 'Shop Price Compare', '商店价格比较'),
+  'outfit-catalog': lazyToolEntry(() => import('../features/outfit-catalog/outfit-catalog-view.js'), '衣装図鑑', 'Outfit Catalog', '服饰图鉴'),
+  'friendship-tree': lazyToolEntry(() => import('../features/friendship-tree/friendship-tree-view.js'), 'フレンドツリー', 'Friendship Tree', '好友树'),
+  'friendship-tree-generator': lazyToolEntry(() => import('../features/friendship-tree-generator/friendship-tree-generator-view.js'), '先祖のフレンドツリー生成', 'Spirit Friendship Tree Generator', '先祖好友树生成'),
+  'height': lazyToolEntry(() => import('../features/height/height-view.js'), '身長チェック', 'Height Checker', '身高查询'),
+  'music': lazyToolEntry(() => import('../features/music/music-view.js'), '琴窓', 'Music Piano', '琴窗'),
+  'calendar': lazyToolEntry(() => import('../features/calendar/calendar-view.js'), 'イベントカレンダー', 'Event Calendar', '活动日历'),
+  'calendar-sub': lazyToolEntry(() => import('../features/calendar-sub/calendar-sub-view.js'), 'カレンダー購読', 'Calendar Subscription', '日历订阅'),
+  'daily-check': lazyToolEntry(() => import('../features/daily-check/daily-roster-view.js'), 'デイリーチェックシート', 'Daily Checklist', '每日清单'),
   // 旧リンク用の別名（ナビには出さない）。中身は daily-check と同じページ
-  'checklist': { ...lazyToolEntry(() => import('../features/daily-check/daily-roster-view.js'), 'デイリーチェックシート', 'Daily Checklist'), hidden: true },
-  'daily-quest': lazyToolEntry(() => import('../features/daily-quest/daily-quest-view.js'), 'デイリータスク（国際版＋中国版）', 'Daily Quests (Global + China)'),
-  creations: lazyToolEntry(() => import('../features/creations/creations-view.js'), '創作物管理', 'Creations Manager'),
-  'timeline': lazyToolEntry(() => import('../features/timeline/timeline-view.js'), 'タイムライン', 'Timeline'),
-  'event-shop': lazyToolEntry(() => import('../features/event-shop/event-shop-view.js'), 'イベントとショップ', 'Events & Shops'),
-  'cn-events': lazyToolEntry(() => import('../features/cn-events/cn-events-view.js'), '中国版イベント（日程と価格）', 'China Server Events'),
-  'in-game-shop': lazyToolEntry(() => import('../features/in-game-shop/shop-view.js'), 'ゲーム内ショップ価格表', 'In-game Shop Prices'),
-  shards: lazyToolEntry(() => import('../features/shards/shard-view.js'), '隕石予測', 'Shard (Red/Black) Schedule'),
-  shop: lazyToolEntry(() => import('../features/shop/shop-view.js'), '公式ショップ', 'Official Shop'),
-  map: lazyToolEntry(() => import('../features/map/map-view.js'), 'ワールドマップ', 'World Map'),
-  'tai-revisit': lazyToolEntry(() => import('../features/tai-revisit/tai-revisit-view.js'), '再訪精霊データベース', 'Revisit Spirit Database'),
-  'tai-score': lazyToolEntry(() => import('../features/tai-score/tai-score-view.js'), '楽譜づくり', 'Sheet Music Maker'),
-  'tai-card': lazyToolEntry(() => import('../features/tai-card/tai-card-view.js'), '星紡ぎカード', 'Self-Intro Card Maker'),
-  'data-transfer': lazyToolEntry(() => import('../features/data-transfer/data-transfer-view.js'), 'データ引継ぎ', 'Data Transfer'),
-  account: lazyToolEntry(() => import('../features/account/account-view.js'), 'ローカルアカウント', 'Local Account'),
-  me: lazyToolEntry(() => import('../features/me/me-view.js'), 'マイページ', 'My Page'),
-  'tai-info': lazyToolEntry(() => import('../features/tai-info/tai-info-view.js'), '設定・クレジット', 'Settings & Credits'),
-  profile: lazyToolEntry(() => import('../features/profile/profile-view.js'), '作者プロフィール', 'Creator Profile'),
+  'checklist': { ...lazyToolEntry(() => import('../features/daily-check/daily-roster-view.js'), 'デイリーチェックシート', 'Daily Checklist', '每日清单'), hidden: true },
+  'daily-quest': lazyToolEntry(() => import('../features/daily-quest/daily-quest-view.js'), 'デイリータスク（国際版＋中国版）', 'Daily Quests (Global + China)', '每日任务（双服）'),
+  creations: lazyToolEntry(() => import('../features/creations/creations-view.js'), '創作物管理', 'Creations Manager', '创作管理'),
+  'timeline': lazyToolEntry(() => import('../features/timeline/timeline-view.js'), 'タイムライン', 'Timeline', '时间线'),
+  'event-shop': lazyToolEntry(() => import('../features/event-shop/event-shop-view.js'), 'イベントとショップ', 'Events & Shops', '活动与商店'),
+  'cn-events': lazyToolEntry(() => import('../features/cn-events/cn-events-view.js'), '中国版イベント（日程と価格）', 'China Server Events', '国服活动（档期与价目）'),
+  'in-game-shop': lazyToolEntry(() => import('../features/in-game-shop/shop-view.js'), 'ゲーム内ショップ価格表', 'In-game Shop Prices', '游戏内商店价目'),
+  shards: lazyToolEntry(() => import('../features/shards/shard-view.js'), '隕石予測', 'Shard (Red/Black) Schedule', '落石预测'),
+  shop: lazyToolEntry(() => import('../features/shop/shop-view.js'), '公式ショップ', 'Official Shop', '官方商店'),
+  map: lazyToolEntry(() => import('../features/map/map-view.js'), 'ワールドマップ', 'World Map', '互动地图'),
+  'tai-revisit': lazyToolEntry(() => import('../features/tai-revisit/tai-revisit-view.js'), '再訪精霊データベース', 'Revisit Spirit Database', '复刻先祖数据库'),
+  'tai-score': lazyToolEntry(() => import('../features/tai-score/tai-score-view.js'), '楽譜づくり', 'Sheet Music Maker', '乐谱制作'),
+  'tai-card': lazyToolEntry(() => import('../features/tai-card/tai-card-view.js'), '星紡ぎカード', 'Self-Intro Card Maker', '星纺卡片'),
+  'data-transfer': lazyToolEntry(() => import('../features/data-transfer/data-transfer-view.js'), 'データ引継ぎ', 'Data Transfer', '数据迁移'),
+  account: lazyToolEntry(() => import('../features/account/account-view.js'), 'ローカルアカウント', 'Local Account', '本地账号'),
+  me: lazyToolEntry(() => import('../features/me/me-view.js'), 'マイページ', 'My Page', '我的页面'),
+  'tai-info': lazyToolEntry(() => import('../features/tai-info/tai-info-view.js'), '設定・クレジット', 'Settings & Credits', '设置·制作名单'),
+  profile: lazyToolEntry(() => import('../features/profile/profile-view.js'), '作者プロフィール', 'Creator Profile', '作者主页'),
   // 🎈 ゲームの記録とは別の「楽しむための」ツール（2026-11-05追加）
   // 週替わりビンゴはデイリーチェックシートの画面の中へ移した（2026-11-06）。古いリンク用に、その画面をビンゴを広げて開く
   bingo: { mount: (c) => ROUTES['daily-check'].mount(c, 'bingo'), unmount: () => ROUTES['daily-check'].unmount(), title: () => ROUTES['daily-check'].title(), hidden: true },
-  friends: lazyToolEntry(() => import('../features/friends/friends-view.js'), 'フレンド記念日', 'Friend Anniversaries'),
-  recap: lazyToolEntry(() => import('../features/recap/recap-view.js'), 'ふりかえり', 'Recap'),
+  friends: lazyToolEntry(() => import('../features/friends/friends-view.js'), 'フレンド記念日', 'Friend Anniversaries', '好友纪念日'),
+  recap: lazyToolEntry(() => import('../features/recap/recap-view.js'), 'ふりかえり', 'Recap', '回顾'),
   // 第2弾（2026-11-06追加）
   // 「今日やること」はデイリーチェックシートの画面へまとめた（2026-11-06）。古いリンク用に同じ画面を開く（非公開）
-  planner: lazyToolEntry(() => import('../features/planner/planner-view.js'), '光遇プランナー', 'Sky Planner'),
-  'wish-plan': lazyToolEntry(() => import('../features/wish-plan/wish-plan-view.js'), 'ほしいもの計画', 'Wishlist Plan'),
-  'unlock-goals': lazyToolEntry(() => import('../features/unlock-goals/unlock-goals-view.js'), '解放目標計算機', 'Unlock Goal Calculator'),
-  'wing-checklist': lazyToolEntry(() => import('../features/wing-checklist/wing-checklist-view.js'), '永久翼・光の子チェックリスト', 'Wing Buff & Winged Light Checklist'),
-  closet: lazyToolEntry(() => import('../features/closet/closet-view.js'), 'クローゼット', 'Closet'),
-  'item-source': lazyToolEntry(() => import('../features/item-source/item-source-view.js'), 'アイテムの出どころ', 'Item Source'),
-  'coord-diary': lazyToolEntry(() => import('../features/coord-diary/coord-diary-view.js'), 'コーデ日記', 'Outfit Diary'),
-  titles: lazyToolEntry(() => import('../features/titles/titles-view.js'), '称号一覧', 'Titles'),
-  'sky-strings': lazyToolEntry(() => import('../features/sky-strings/sky-strings-view.js'), 'ゲーム内テキスト検索', 'In-game Text Search'),
+  planner: lazyToolEntry(() => import('../features/planner/planner-view.js'), '光遇プランナー', 'Sky Planner', '规划器'),
+  'wish-plan': lazyToolEntry(() => import('../features/wish-plan/wish-plan-view.js'), 'ほしいもの計画', 'Wishlist Plan', '愿望清单计划'),
+  'unlock-goals': lazyToolEntry(() => import('../features/unlock-goals/unlock-goals-view.js'), '解放目標計算機', 'Unlock Goal Calculator', '解锁目标计算器'),
+  'wing-checklist': lazyToolEntry(() => import('../features/wing-checklist/wing-checklist-view.js'), '永久翼・光の子チェックリスト', 'Wing Buff & Winged Light Checklist', '永久翼·光翼清单'),
+  closet: lazyToolEntry(() => import('../features/closet/closet-view.js'), 'クローゼット', 'Closet', '衣橱拼搭'),
+  'item-source': lazyToolEntry(() => import('../features/item-source/item-source-view.js'), 'アイテムの出どころ', 'Item Source', '物品出处溯源'),
+  'coord-diary': lazyToolEntry(() => import('../features/coord-diary/coord-diary-view.js'), 'コーデ日記', 'Outfit Diary', '穿搭日记'),
+  titles: lazyToolEntry(() => import('../features/titles/titles-view.js'), '称号一覧', 'Titles', '称号列表'),
+  'sky-strings': lazyToolEntry(() => import('../features/sky-strings/sky-strings-view.js'), 'ゲーム内テキスト検索', 'In-game Text Search', '游戏内文本查询'),
   // 旧スタンプ帳（2026-11-06に称号一覧へ置き換えた）。古いリンク用に称号一覧を開く
-  'recharge': lazyToolEntry(() => import('../features/recharge/recharge-view.js'), '設置アイテムの回復速度', 'Prop Recharge Speed'),
-  stamps: { ...lazyToolEntry(() => import('../features/titles/titles-view.js'), '称号一覧', 'Titles'), hidden: true },
+  'recharge': lazyToolEntry(() => import('../features/recharge/recharge-view.js'), '設置アイテムの回復速度', 'Prop Recharge Speed', '道具回能速度'),
+  stamps: { ...lazyToolEntry(() => import('../features/titles/titles-view.js'), '称号一覧', 'Titles', '称号列表'), hidden: true },
 };
