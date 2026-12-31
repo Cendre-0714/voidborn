@@ -1,0 +1,92 @@
+/* Voidborn UI A 北欧峡湾密集编辑 (2026-12-31)
+   配色存档 Nordic Fjord #EDF3F7/#A3BED0/#3A617E/#0F1F2E。
+   本文件最后加载，统一 chrome/卡片/按钮/弹窗/dock 与代表页版式；
+   数据逻辑不动，SkyHeight 冻结部分不动。 */
+:root{
+  --fj-bg:#EDF3F7; --fj-panel:#F7FAFC; --fj-card:#FFFFFF;
+  --fj-line:rgba(58,97,126,.16); --fj-accent:#3A617E; --fj-ink:#0F1F2E;
+  --fj-soft:#E3EDF3; --fj-thumb:linear-gradient(150deg,#DCE9F2,#B9CFDE);
+  --fj-shadow:0 1px 2px rgba(15,31,46,.06),0 8px 24px rgba(58,97,126,.07);
+}
+[data-theme="dark"]{
+  --fj-bg:#0B1826; --fj-panel:#0F2133; --fj-card:#132636;
+  --fj-line:rgba(163,190,208,.18); --fj-accent:#A3BED0; --fj-ink:#EDF3F7;
+  --fj-soft:#1B3449; --fj-thumb:linear-gradient(150deg,#1E3A50,#2C4E68);
+  --fj-shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+}
+body{background:var(--fj-bg)!important;color:var(--fj-ink)}
+h1,h2{letter-spacing:-.02em;line-height:1.15}
+button{font-family:inherit}
+input,select,textarea{background:var(--fj-card)!important;color:var(--fj-ink)!important;
+  border:1px solid var(--fj-line)!important;border-radius:10px!important}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--fj-accent);outline-offset:1px}
+
+/* 通用卡片：各 feature 的 *-card 统一白卡+峡湾描边+紧凑内距 */
+[class*="-card"],[class*="__card"]{
+  background:var(--fj-card)!important;border:1px solid var(--fj-line)!important;
+  border-radius:16px!important;box-shadow:var(--fj-shadow)!important}
+[class*="-chip"],[class*="__chip"]{background:var(--fj-soft)!important;color:var(--fj-accent)!important;
+  border-radius:999px!important;border:1px solid transparent!important}
+[class*="-chip--on"],[class*="-chip"].on,[class*="-chip"].active,[class*="-tab--on"]{
+  background:var(--fj-accent)!important;color:#fff!important}
+[data-theme="dark"] [class*="-chip--on"],[data-theme="dark"] [class*="-tab--on"]{color:#0B1826!important}
+
+/* chrome：侧栏/抽屉/dock/弹窗 */
+.pf-drawer,.tools-drawer,[class*="drawer"]{background:var(--fj-panel)!important;color:var(--fj-ink)}
+.site-dock{background:var(--hub-card-glass)!important;backdrop-filter:blur(14px);
+  border:1px solid var(--fj-line)!important;border-radius:20px!important;box-shadow:var(--fj-shadow)}
+.site-dock button{color:var(--fj-ink)}
+.site-dock button.active,.site-dock button.is-active{background:var(--fj-accent)!important;color:#fff!important;border-radius:14px}
+[data-theme="dark"] .site-dock button.active{color:#0B1826!important}
+/* 弹窗正中间（用户既定偏好），不用底部 sheet */
+.modal-card,.notice-card,[class*="modal"]>[class*="card"],[class*="modal-box"]{
+  background:var(--fj-card)!important;border:1px solid var(--fj-line)!important;
+  border-radius:20px!important;box-shadow:var(--fj-shadow)!important}
+[class*="modal-overlay"],[class*="modal-backdrop"],.pf-drawer-overlay{background:rgba(10,22,34,.45)!important}
+.modal-title{color:var(--fj-ink);letter-spacing:-.01em}
+
+/* 首页今日面板 */
+.dash-section{background:var(--fj-card)!important;border:1px solid var(--fj-line)!important;
+  border-radius:16px!important;box-shadow:var(--fj-shadow)!important;padding:14px 16px!important}
+.dash-section-label{font-size:11px!important;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--fj-accent)!important;font-weight:700}
+.dash-row{border-top:1px solid var(--fj-line);padding:9px 2px!important}
+.dash-count-num{font-weight:800;letter-spacing:-.02em}
+
+/* 每日任务：纵向卡片、编号圆、统计小字 */
+.dq-card{padding:16px 18px!important}
+.dq-title{font-size:26px!important;letter-spacing:-.02em}
+.dq-secname{font-weight:800}
+.dq-tag{background:var(--fj-accent)!important;color:#fff!important;border-radius:999px!important;padding:2px 9px!important}
+[data-theme="dark"] .dq-tag{color:#0B1826!important}
+.dq-row{border-top:1px solid var(--fj-line);padding:10px 2px!important}
+.dq-n{background:var(--fj-soft)!important;color:var(--fj-accent)!important;border-radius:50%!important;
+  width:24px;height:24px;display:inline-grid;place-items:center;font-weight:700}
+.dq-candle-chip{background:#FFF3E0!important;color:#8A5A12!important}
+[data-theme="dark"] .dq-candle-chip{background:#3A2E14!important;color:#F2C879!important}
+.dq-btn{background:var(--fj-accent)!important;color:#fff!important;border:0!important;
+  border-radius:999px!important;padding:8px 16px!important;font-weight:700}
+[data-theme="dark"] .dq-btn{color:#0B1826!important}
+
+/* 商店/礼包密集版：一间店一块、密集格子、图底加深一档（白物品对比） */
+.igs-group{background:transparent!important;border:0!important;box-shadow:none!important;margin-top:20px}
+.igs-grid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important;gap:10px!important}
+.igs-pack-grid{grid-template-columns:repeat(auto-fill,minmax(168px,1fr))!important}
+.igs-card,.igs-pack{background:var(--fj-card)!important;border:1px solid var(--fj-line)!important;
+  border-radius:16px!important;box-shadow:var(--fj-shadow)!important;padding:11px!important}
+.igs-thumb,.igs-pack__pic,.igs-pack__ph{background:var(--fj-thumb)!important;border-radius:12px!important;
+  aspect-ratio:1;display:grid;place-items:center;overflow:hidden}
+.igs-thumb img,.igs-pack__img{width:88%;height:88%;object-fit:contain}
+.igs-price{font-weight:800!important;font-size:16px!important;color:var(--fj-ink)!important}
+.igs-name{font-weight:700;line-height:1.35}
+.igs-tab{background:var(--fj-card)!important;color:var(--fj-accent)!important;
+  border:1px solid var(--fj-line)!important;border-radius:999px!important;padding:7px 15px!important}
+.igs-badge{border-radius:999px!important}
+.igs-tags i,.igs-tags span{background:var(--fj-soft)!important;color:var(--fj-accent)!important;
+  border-radius:999px!important;font-style:normal;padding:2px 8px}
+@media(max-width:760px){
+  .igs-grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))!important;gap:8px!important}
+  .igs-pack-grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))!important}
+  .dq-title{font-size:22px!important}
+}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}

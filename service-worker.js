@@ -29,7 +29,7 @@
    ・ナビゲーションは現行版キャッシュの index.html を返す
      （ルートは # 以降なのでページ自体は常に 1 枚）。
    ================================================================ */
-const CACHE_VERSION = 'v290';
+const CACHE_VERSION = 'v291';
 const CACHE_NAME = 'tai-hub-' + CACHE_VERSION;
 const CDN_HOSTS = ['cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
@@ -39,7 +39,7 @@ const CDN_HOSTS = ['cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'fonts.googleapis
    そのファイルは SWR 側で動くが、原子性はその分だけ弱くなる）。 */
 const SHELL_ASSETS = [
   './', 'index.html', 'manifest.json', 'icons/app-icon-192.png', 'icons/app-icon-512.png',
-  'css/chrome.css', 'css/glass.css', 'css/item.css', 'css/theme.css', 'css/tokens.css', 'css/ui-enhance.css',
+  'css/chrome.css', 'css/fjord.css', 'css/glass.css', 'css/item.css', 'css/theme.css', 'css/tokens.css', 'css/ui-enhance.css',
   'features/bingo/bingo-state.js', 'features/friends/friends-state.js',
   'features/item/data/categories.js', 'features/item/data/season-data.js',
   'features/shared/event-dashboard.js', 'features/shared/places.js',
