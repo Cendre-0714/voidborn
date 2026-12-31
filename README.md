@@ -74,4 +74,5 @@ features/             各功能模块（item、emote、wings、spirit-catalog、
 
 ## 贡献者
 
-- **HLY-0601** — 作者
+- **Bruise**（Nukumori-0741）— 作者
+- **Claude** — 共同作者
