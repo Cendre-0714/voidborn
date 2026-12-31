@@ -12,6 +12,16 @@
    ================================================================ */
 export const CHANGELOG = [
   {
+    version: '2026.12.31.1',
+    title: { ja: 'skydata / skyiap / skyevent 追随：クエスト統計・ロイヤルティ交換品', en: 'Following skydata / skyiap / skyevent: quest stats and loyalty items' },
+    date: '2026-12-31',
+    items: [
+      { type: 'new', ja: 'デイリータスクの各タスクの下に、skydata の新しいクエスト統計（quest_stats.json）から出現回数・前回日・平均間隔を表示しました。履歴検索ではアーカイブに quest ID が入るようになった分も表示します。', en: 'Daily Quests now show, under each quest, how many times it has appeared, when it last appeared and its average gap, from skydata’s new quest_stats.json. History lookup also shows quest IDs now that the archive carries them.', route: 'daily-quest' },
+      { type: 'new', ja: 'ゲーム内ショップ一覧のセットタブ末尾に、skyiap のロイヤルティ交換品（loyalty.json、必要ポイント付き）を追加しました。セットカードには Tier・ギフト可・対象プラットフォーム・内容物（ボーナス通貨）も表示します。', en: 'The In-game Shop List packs tab now ends with the skyiap loyalty-shop items (loyalty.json) with their point costs. Pack cards also show tier, giftable, platform limits and bonus contents.', route: 'in-game-shop' },
+      { type: 'improve', ja: 'skydata（履歴・統計・密集表示）/ skyiap（ロイヤルティ v2.0）/ skyevent（30分ごとの排程）の現行データ形式と突き合わせ、直結部分（デイリー・ショップ・カレンダー）が現行形式で動くことを確認しました。カレンダーの排程形式に変更はありません。', en: 'Checked the live links (daily quests, shop, calendar) against the current skydata (history/stats/compact views), skyiap (loyalty v2.0) and skyevent (30-minute schedule) formats; the calendar schedule format is unchanged.', route: 'calendar' },
+    ],
+  },
+  {
     version: '2026.12.30.1',
     title: { ja: '次の旅の精霊が祝祭の旋舞家に確定', en: 'Next Traveling Spirit confirmed: Festival Spin Dancer' },
     date: '2026-12-30',

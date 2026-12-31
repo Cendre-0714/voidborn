@@ -50,6 +50,7 @@ const STR = {
     history: '历史查询', historyQuery: '查询', historyLoading: '正在查…',
     historyEmpty: '该日无记录。', historyFail: '历史数据取不到，请稍后再试。',
     abnormal: '⚠ 数据异常：大蜡烛轮替预测为{p}，API 返回为{a}，两者不一致，请以游戏内为准。',
+    stat: '出现 {n} 次 · 最近 {d} · 平均间隔 {g} 天', statOnce: '出现 {n} 次 · 最近 {d}',
   },
   ja: {
     title: 'デイリータスク', sub: 'グローバル版は今日と明日の4件 · 中国版は今日の4件',
@@ -66,6 +67,7 @@ const STR = {
     history: '履歴検索', historyQuery: '検索', historyLoading: '検索中…',
     historyEmpty: 'その日の記録はありません。', historyFail: '履歴データを取得できませんでした。',
     abnormal: '⚠ データ異常：大キャンドルのローテーション予測は{p}、API は{a}で一致しません。ゲーム内を優先してください。',
+    stat: '{n} 回出現 · 直近 {d} · 平均間隔 {g} 日', statOnce: '{n} 回出現 · 直近 {d}',
   },
   en: {
     title: 'Daily Quests', sub: 'Global: 4 for today and tomorrow · China: 4 for today',
@@ -82,6 +84,7 @@ const STR = {
     history: 'History', historyQuery: 'Look up', historyLoading: 'Loading…',
     historyEmpty: 'No record for that date.', historyFail: 'Could not load the archive. Try again later.',
     abnormal: '⚠ Data mismatch: treasure-candle rotation predicts {p}, but the API says {a}. Trust the game.',
+    stat: 'Seen {n}× · last {d} · avg gap {g}d', statOnce: 'Seen {n}× · last {d}',
   },
 };
 STR['zh-TW'] = STR.zh;
@@ -140,7 +143,7 @@ const STYLE = `
 `;
 
 let container = null;
-let state = { intl: null, cn: null, historyDate: '', history: null, historyBusy: false };
+let state = { intl: null, cn: null, historyDate: '', history: null, historyBusy: false, stats: null };
 let busy = false;
 
 const t = () => STR[LANG] || STR.zh;
@@ -255,10 +258,50 @@ async function fetchHistory(date) {
       const quests = Array.isArray(day[lk]) ? day[lk] : (Array.isArray(day.en) ? day.en : []);
       const candles = Array.isArray(day['candles_' + lk]) ? day['candles_' + lk]
         : (Array.isArray(day.candles_en) ? day.candles_en : []);
-      return { date, quests: quests.map(String), candles: candles.map(String) };
+      const ids = Array.isArray(day.ids) ? day.ids.map(String) : [];
+      return { date, quests: quests.map(String), candles: candles.map(String), ids };
     } catch { /* 下一镜像 */ }
   }
   return null;
+}
+
+/* ── 任务统计：skydata data/quest_stats.json（2026-12-31 新增，出现次数/上次/间隔） ── */
+const STATS_URLS = [
+  'https://voidcipher3.github.io/skydata/data/quest_stats.json',
+  'https://cdn.jsdelivr.net/gh/VoidCipher3/skydata@main/data/quest_stats.json',
+  'https://raw.githubusercontent.com/VoidCipher3/skydata/main/data/quest_stats.json',
+];
+async function fetchStats() {
+  for (const url of STATS_URLS) {
+    try {
+      const json = await getJson(url, false);
+      const dates = Array.isArray(json && json.dates) ? json.dates : [];
+      const quests = Array.isArray(json && json.quests) ? json.quests : [];
+      if (!dates.length || !quests.length) continue;
+      const map = new Map();
+      for (const q of quests) {
+        const days = Array.isArray(q.days) ? q.days : [];
+        if (!days.length) continue;
+        const gaps = Array.isArray(q.gaps) ? q.gaps : [];
+        const info = {
+          n: days.length,
+          last: dates[days[days.length - 1]] || '',
+          gap: gaps.length ? Math.round(gaps.reduce((a, b) => a + b, 0) / gaps.length) : null,
+        };
+        for (const name of Object.values(q.name || {})) if (name) map.set(String(name), info);
+      }
+      if (map.size) return map;
+    } catch { /* 下一镜像 */ }
+  }
+  return null;
+}
+function statLine(text) {
+  const info = state.stats && state.stats.get(String(text || ''));
+  if (!info) return '';
+  const d = info.last ? info.last.slice(5).replace('-', '/') : '—';
+  return info.gap == null
+    ? t().statOnce.replace('{n}', info.n).replace('{d}', d)
+    : t().stat.replace('{n}', info.n).replace('{d}', d).replace('{g}', info.gap);
 }
 
 /* ── skydata 的 data.json：{ updated_at, cn/tw/en: { date_today, date_tomorrow, quests_today[4], quests_tomorrow[4] } } ── */
@@ -359,6 +402,7 @@ function rowsHtml(rows, withId) {
       <div class="dq-n">${r.number || i + 1}</div>
       <div class="dq-body">
         <div class="dq-cn">${esc(r.cn || r.text || '')}</div>
+        ${r.stat ? `<div class="dq-id">${esc(r.stat)}</div>` : ''}
         ${withId && r.id ? `<div class="dq-id">${esc(t().idLabel)}: ${esc(r.id)}</div>` : ''}
       </div>
     </div>`).join('');
@@ -369,7 +413,7 @@ function intlSection() {
   if (!st || !st.task_list || !st.task_list.length) return '';
   const rows = st.task_list
     .filter((r) => r && r.date)
-    .map((r) => ({ date: String(r.date).slice(0, 10), id: String(r.quest_id || ''), cn: String(r.quest_cn || r.quest_id || '') }));
+    .map((r) => ({ date: String(r.date).slice(0, 10), id: String(r.quest_id || ''), cn: String(r.quest_cn || r.quest_id || ''), stat: statLine(r.quest_cn) }));
   const dates = [...new Set(rows.map((r) => r.date))].sort();
   const byDate = dates.reduce((acc, d) => { acc[d] = rows.filter((r) => r.date === d); return acc; }, {});
   const today = todayStr(0), tomorrow = todayStr(1);
@@ -419,7 +463,7 @@ function historySection() {
   else if (h) {
     body = `<div class="dq-card">
       <div class="dq-cardhead"><span class="dq-date">${esc(h.date.slice(5).replace('-', '/'))}</span><span class="dq-tag">${esc(h.date)}</span></div>
-      ${rowsHtml(h.quests.map((q) => ({ text: q })), false)}
+      ${rowsHtml(h.quests.map((q, i) => ({ text: q, id: (h.ids || [])[i] || '' })), true)}
       ${h.candles.length ? `<div class="dq-candles"><span class="dq-candles-label">${esc(t().candles)}</span>${h.candles.map((c) => `<span class="dq-candle-chip">${esc(c)}</span>`).join('')}</div>` : ''}
     </div>`;
   }
@@ -504,7 +548,8 @@ async function reload() {
     if (d) { state.cn = d; render(); }
     else if (!state.cn) { state.cn = { fetchedAt: null, source: 'none', date: '', task_list: [] }; }
   });
-  try { await Promise.all([pIntl, pCn]); } finally { busy = false; render(); }
+  const pStats = fetchStats().then((m) => { if (m) { state.stats = m; render(); } });
+  try { await Promise.all([pIntl, pCn, pStats]); } finally { busy = false; render(); }
 }
 
 export async function mount(cont) {
@@ -517,6 +562,6 @@ export async function mount(cont) {
 
 export function unmount() {
   container = null;
-  state = { intl: null, cn: null, historyDate: '', history: null, historyBusy: false };
+  state = { intl: null, cn: null, historyDate: '', history: null, historyBusy: false, stats: null };
   busy = false;
 }

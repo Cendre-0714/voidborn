@@ -41,7 +41,7 @@ const STR = {
     title: '游戏内商店一览',
     sub: '魔法店 · 道具店 · 道具铺 · 玩具店 · 染料店 · 活动摊（共 {n} 条，含免费）',
     tabAll: '全部', tabPacks: '礼包', tabPrice: '游戏内价目',
-    packGift: '可赠送', packTier: 'Tier {n}', packContains: '内容物：', packPlatform: '限 {p}',
+    packGift: '可赠送', packTier: 'Tier {n}', packContains: '内容物：', packPlatform: '限 {p}', loyalty: '酬宾商店兑换品', loyaltyPoints: '{n} 点', loyaltyNote: '数据：skyiap loyalty.json 运行时拉取',
     packLiveNote: '国服 ￥ / 国际服 $；在售 {a} · 即将开始 {s} · 共 {b} 个',
     srcLive: '数据：skydata 运行时拉取 · 更新于 {t}', srcSnap: '数据：本地快照（{t}，skydata 拉取失败时兜底）',
     all: '全部',
@@ -73,7 +73,7 @@ const STR = {
     title: 'ゲーム内ショップ一覧',
     sub: 'スペルショップ・アイテムショップ・プロップショップ・おもちゃ屋・染料屋・イベント屋台（全 {n} 件・無料含む）',
     tabAll: 'すべて', tabPacks: 'セット', tabPrice: 'ショップ価格',
-    packGift: 'ギフト可', packTier: 'Tier {n}', packContains: '内容物：', packPlatform: '{p} のみ',
+    packGift: 'ギフト可', packTier: 'Tier {n}', packContains: '内容物：', packPlatform: '{p} のみ', loyalty: 'ロイヤルティ交換品', loyaltyPoints: '{n} ポイント', loyaltyNote: 'データ：skyiap loyalty.json',
     packLiveNote: '中国版 ￥／国際版 $；販売中 {a} · 販売予定 {s} · 全 {b}',
     srcLive: 'データ：skydata から取得 · 更新 {t}', srcSnap: 'データ：ローカルスナップショット（{t}）',
     all: 'すべて',
@@ -105,7 +105,7 @@ const STR = {
     title: 'In-game Shop List',
     sub: 'Spell shop · Item shop · Prop shop · Toy shop · Dye shop · Event stall ({n} entries, free included)',
     tabAll: 'All', tabPacks: 'Packs', tabPrice: 'Shop prices',
-    packGift: 'Giftable', packTier: 'Tier {n}', packContains: 'Includes: ', packPlatform: 'Only {p}',
+    packGift: 'Giftable', packTier: 'Tier {n}', packContains: 'Includes: ', packPlatform: 'Only {p}', loyalty: 'Loyalty shop', loyaltyPoints: '{n} pts', loyaltyNote: 'Data: skyiap loyalty.json (live)',
     packLiveNote: 'CN ¥ / Global $; on sale {a} · coming soon {s} · {b} total',
     srcLive: 'Data: live from skydata · updated {t}', srcSnap: 'Data: local snapshot ({t}, fallback when skydata is unreachable)',
     all: 'All',
@@ -137,7 +137,7 @@ const STR = {
     title: '遊戲內商店一覽',
     sub: '魔法店 · 道具店 · 道具鋪 · 玩具店 · 染料店 · 活動攤（共 {n} 筆，含免費）',
     tabAll: '全部', tabPacks: '禮包', tabPrice: '遊戲內價目',
-    packGift: '可贈送', packTier: 'Tier {n}', packContains: '內容物：', packPlatform: '限 {p}',
+    packGift: '可贈送', packTier: 'Tier {n}', packContains: '內容物：', packPlatform: '限 {p}', loyalty: '酬賓商店兌換品', loyaltyPoints: '{n} 點', loyaltyNote: '資料：skyiap loyalty.json 即時拉取',
     packLiveNote: '國服 ￥／國際服 $；在售 {a} · 即將開始 {s} · 共 {b} 個',
     srcLive: '資料：skydata 即時拉取 · 更新於 {t}', srcSnap: '資料：本地快照（{t}，skydata 拉取失敗時兜底）',
     all: '全部',
@@ -169,7 +169,7 @@ const STR = {
     title: '게임 내 상점 목록',
     sub: '주문 상점 · 아이템 상점 · 소품 상점 · 장난감 가게 · 염료 가게 · 이벤트 노점 ({n}건, 무료 포함)',
     tabAll: '전체', tabPacks: '패키지', tabPrice: '상점 가격표',
-    packGift: '선물 가능', packTier: 'Tier {n}', packContains: '내용물: ', packPlatform: '{p} 전용',
+    packGift: '선물 가능', packTier: 'Tier {n}', packContains: '내용물: ', packPlatform: '{p} 전용', loyalty: '로열티 상점', loyaltyPoints: '{n} 포인트', loyaltyNote: '데이터: skyiap loyalty.json',
     packLiveNote: '중국 ￥ / 국제 $; 판매 중 {a} · 판매 예정 {s} · 총 {b}',
     srcLive: '데이터: skydata 실시간 · 업데이트 {t}', srcSnap: '데이터: 로컬 스냅샷 ({t})',
     all: '전체',
@@ -250,6 +250,7 @@ const DYE = {
 const state = { tab: 'all', shop: 'all', event: 'all', status: 'all', cur: 'all', type: 'all', sort: 'default', q: '', hideFree: true };
 let ROWS = [];
 let PACKS = [];
+let LOYALTY = [];
 let META = { source: '', fetched: '--', raw: 0, total: 0 };
 let WINDOWS = null;
 let root = null;
@@ -512,6 +513,8 @@ function packCardHtml(pk) {
         <div class="igs-pack__meta">
           <div class="igs-price"><b>${escapeHtml(price)}</b></div>
           ${sub ? `<div class="igs-sub">${escapeHtml(sub)}</div>` : ''}
+          ${(pk.tier != null || pk.giftable || pk.platforms) ? `<div class="igs-tags">${[pk.tier != null ? s.packTier.replace('{n}', pk.tier) : '', pk.giftable ? s.packGift : '', pk.platforms ? s.packPlatform.replace('{p}', pk.platforms) : ''].filter(Boolean).map((x) => `<span>${escapeHtml(x)}</span>`).join('')}</div>` : ''}
+          ${pk.bonus ? `<div class="igs-bonus">${escapeHtml(s.packContains)}${escapeHtml(pk.bonus)}</div>` : ''}
           ${dateLine}
         </div>
       </div>
@@ -531,6 +534,29 @@ function packSection() {
     <div class="igs-group igs-group--pack">
       <h2>${escapeHtml(s.tabPacks)} <span class="igs-gcnt">${list.length}</span><span class="igs-gsub">${escapeHtml(s.packLiveNote.replace('{a}', String(liveN)).replace('{s}', String(soonN)).replace('{b}', String(list.length)))}</span></h2>
       <div class="igs-grid igs-pack-grid">${list.map(packCardHtml).join('')}</div>
+    </div>${loyaltySection()}`;
+}
+
+function loyaltySection() {
+  if (!LOYALTY.length) return '';
+  const s = t();
+  const nameLang = { zh: 'cn', 'zh-TW': 'tw', en: 'en', ja: 'ja', ko: 'ko' }[lg()] || 'en';
+  const cards = LOYALTY.map((it) => {
+    const name = (it.name && (it.name[nameLang] || it.name.en)) || it.sku || '';
+    const img = it.image ? `<img class="igs-pack__img" src="${escapeHtml(it.image)}" alt="" loading="lazy" decoding="async">` : '<span class="igs-pack__ph">🎁</span>';
+    const range = [it.from, it.until].filter(Boolean).map((x) => String(x).slice(0, 10)).join(' → ');
+    return `
+    <article class="igs-card igs-card--on igs-pack">
+      <div class="igs-card__top"><h3 class="igs-name">${escapeHtml(name)}</h3>
+      <span class="igs-badge igs-badge--on">${escapeHtml(s.loyaltyPoints.replace('{n}', it.points != null ? it.points : '—'))}</span></div>
+      <div class="igs-pack__body"><div class="igs-pack__pic">${img}</div>
+      <div class="igs-pack__meta">${range ? `<div class="igs-sub">${escapeHtml(range)}</div>` : ''}<div class="igs-code">${escapeHtml(it.sku || '')}</div></div></div>
+    </article>`;
+  }).join('');
+  return `
+    <div class="igs-group igs-group--pack">
+      <h2>${escapeHtml(s.loyalty)} <span class="igs-gcnt">${LOYALTY.length}</span><span class="igs-gsub">${escapeHtml(s.loyaltyNote)}</span></h2>
+      <div class="igs-grid igs-pack-grid">${cards}</div>
     </div>`;
 }
 
@@ -836,6 +862,10 @@ function convertLivePacks(items, names) {
     ev: evLabel(it.eventName),
     e: it.eventName || '',
     ty: it.type || '',
+    tier: it.tier != null ? it.tier : undefined,
+    giftable: !!it.giftable,
+    platforms: it.platforms && it.platforms !== '*' ? String(it.platforms) : '',
+    bonus: Array.isArray(it.bonus) ? it.bonus.filter((b) => b && b.count).map((b) => `${b.currency || ''} ×${b.count}`).join(' · ') : '',
     i: (it.image && it.image.url) || '',
     live: false,
   }));
@@ -843,11 +873,27 @@ function convertLivePacks(items, names) {
 
 async function loadLive(localRows) {
   const nameLang = LANG === 'en' ? 'en' : LANG === 'zh-TW' ? 'tw' : 'cn';
-  const [shop, iap, names, win] = await Promise.all([
+  const [shop, iap, names, win, loyalty] = await Promise.all([
     fetchMirror('data/shop.json'),
     fetchMirror('data/iap.json'),
     fetchMirror(`i18n/items.${nameLang}.json`).then((v) => v || fetchMirror('i18n/items.cn.json')),
     loadWindows(),
+    (async () => {
+      for (const url of [
+        'https://voidcipher3.github.io/skyiap/data/loyalty.json',
+        'https://cdn.jsdelivr.net/gh/VoidCipher3/skyiap@main/data/loyalty.json',
+        'https://raw.githubusercontent.com/VoidCipher3/skyiap/main/data/loyalty.json',
+      ]) {
+        try {
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 6000);
+          const res = await fetch(url, { cache: 'no-store', signal: ctrl.signal });
+          clearTimeout(timer);
+          if (res.ok) return await res.json();
+        } catch { /* 下一镜像 */ }
+      }
+      return null;
+    })(),
   ]);
   if (win) { WINDOWS = win.w; PERM_EVENTS = win.long || new Set(); }
   let changed = !!win;
@@ -864,6 +910,10 @@ async function loadLive(localRows) {
   }
   if (iap && Array.isArray(iap.items) && iap.items.length) {
     PACKS = convertLivePacks(iap.items, names);
+    changed = true;
+  }
+  if (loyalty && Array.isArray(loyalty.items) && loyalty.items.length) {
+    LOYALTY = loyalty.items;
     changed = true;
   }
   if (changed && root && root.querySelector('.igs-list')) render();
