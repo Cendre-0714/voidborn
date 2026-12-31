@@ -221,7 +221,7 @@ function renderCard(inst, today) {
   else status = `${inst.start.slice(0, 4)} 年`;
 
   const thumb = inst.eventImage
-    ? `<span class="es-thumb" style="background-image:url('${escapeHtml(thumbUrl(inst.eventImage))}')"></span>`
+    ? `<span class="es-thumb"><img src="${escapeHtml(thumbUrl(inst.eventImage))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('es-thumb--none');this.parentElement.textContent='${escapeHtml(inst.name.slice(0, 1))}';this.remove()"></span>`
     : `<span class="es-thumb es-thumb--none">${escapeHtml(inst.name.slice(0, 1))}</span>`;
 
   const shopsHtml = inst.shops.length
@@ -491,7 +491,7 @@ function render() {
       .es-card summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px;
         padding: 11px 14px; }
       .es-card summary::-webkit-details-marker { display: none; }
-      .es-thumb { width: 42px; height: 42px; border-radius: 9px; flex: 0 0 auto;
+      .es-thumb { width: 42px; height: 42px; overflow: hidden; background: var(--fj-thumb, #9DBFD4); border-radius: 9px; flex: 0 0 auto;
         background: var(--hub-accent-bg) center/cover no-repeat; }
       .es-thumb--none { background-image: none; display: flex; align-items: center;
         justify-content: center; font-size: 15px; color: var(--hub-text-2); font-weight: 600; }
@@ -515,6 +515,7 @@ function render() {
       .es-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px; }
       .es-item { display: flex; align-items: center; gap: 9px; padding: 7px 9px;
         border: 1px solid var(--hub-sep); border-radius: var(--hub-r-sm); }
+      .es-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
       .es-item img, .es-ph { width: 30px; height: 30px; border-radius: 6px; flex: 0 0 auto;
         object-fit: contain; background: var(--hub-accent-bg); }
       .es-ph { display: flex; align-items: center; justify-content: center; color: var(--hub-text-3); }

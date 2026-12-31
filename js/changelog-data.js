@@ -12,10 +12,11 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.31.2',
+    version: '2026.12.31.3',
     title: { ja: '北欧峡湾UI全面刷新・クエスト統計・ロイヤルティ交換品', en: 'Nordic Fjord UI refresh, quest stats and loyalty items' },
     date: '2026-12-31',
     items: [
+      { type: 'fix', ja: '実機確認で見つかった表示の問題を直しました：ショップと回復速度ページで白いアイテムが背景に溶けないよう画像背景をさらに濃くし輪郭に影を付け、モーダルは画面正中央に開くようにし、下部ドックは常に浮遊カプセル形に統一、イベント頭画像が読めない時は頭文字表示に切り替え、英語の長い単語の途中改行と価格の折り返し、表示設定のラベル列の狭さ、中国語表示に残っていた日本語（カレンダー案内・お知らせ・タイトル）を直しました。', en: 'Fixed display issues found in a live check: deeper image backdrops with outline shadows so white items no longer wash out in the shop and recharge pages, modals now open dead-center, the bottom dock is always a floating capsule, event header images fall back to an initial letter when they fail to load, long English words no longer break mid-word, prices stay on one line, Display Settings labels get more room, and leftover Japanese in the Chinese UI (calendar link, notices, page title) is localized.', route: 'in-game-shop' },
       { type: 'new', ja: '設置アイテムの回復速度ページを追加しました。エネルギー1目盛りを回復する秒数（0.36.0）を速い順に並べています。', en: 'Added a Prop Recharge Speed page: seconds to recharge one wedge of energy (0.36.0), fastest first.', route: 'recharge' },
       { type: 'improve', ja: 'サイト全体の見た目を北欧峡湾（Nordic Fjord）の配色に刷新しました。ナビ・ドック・モーダル・カード・ボタンを統一し、ゲーム内ショップ一覧は密集グリッド（店ごとにブロック、アイテム画像の背景を一段濃くして白いアイテムも見やすく）、デイリータスクと今日パネルも新しい版式にしました。ダークテーマも同じ色系の深色版です。データと記録は変わりません。', en: 'The whole site now wears the Nordic Fjord palette: navigation, dock, modals, cards and buttons are unified; the In-game Shop List uses a dense grid grouped by shop with a deeper image backdrop so white items stay visible; Daily Quests and the Today panel follow the new layout. Dark theme is the deep version of the same palette. Data and records are unchanged.', route: 'in-game-shop' },
       { type: 'new', ja: 'デイリータスクの各タスクの下に、skydata の新しいクエスト統計（quest_stats.json）から出現回数・前回日・平均間隔を表示しました。履歴検索ではアーカイブに quest ID が入るようになった分も表示します。', en: 'Daily Quests now show, under each quest, how many times it has appeared, when it last appeared and its average gap, from skydata’s new quest_stats.json. History lookup also shows quest IDs now that the archive carries them.', route: 'daily-quest' },

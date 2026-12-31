@@ -90,3 +90,31 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--fj-accent);outli
   .dq-title{font-size:22px!important}
 }
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* v292 实查修复 (2026-12-31) */
+/* 1 白物品对比：图底再加深 + 图片描边阴影 */
+:root{--fj-thumb:linear-gradient(150deg,#9DBFD4,#6E97B1)}
+[data-theme="dark"]{--fj-thumb:linear-gradient(150deg,#24455E,#35597A)}
+.igs-thumb img,.igs-pack__img,.rc-thumb img{filter:drop-shadow(0 1px 2px rgba(15,31,46,.55)) drop-shadow(0 0 1px rgba(15,31,46,.6))}
+/* 2 弹窗正中间，不贴底、不被快捷栏压 */
+.pf-modal-overlay,.modal-overlay{align-items:center!important;justify-content:center!important;
+  padding:18px 14px calc(18px + env(safe-area-inset-bottom))!important}
+.pf-modal-card,.modal-card{border-radius:20px!important;width:min(720px,100%)!important;
+  max-height:calc(100dvh - 110px)!important;padding:20px 20px 24px!important;margin:auto}
+/* 3 快捷栏统一悬浮胶囊（含初载占位） */
+.site-dock,#dock-root:empty{left:12px!important;right:12px!important;
+  bottom:calc(10px + env(safe-area-inset-bottom))!important;border-radius:24px!important;
+  border:1px solid var(--fj-line)!important}
+#dock-root:empty{min-height:64px}
+/* 5 英文串不断词、价格一行 */
+.igs-name,.igs-meta,.igs-tags{word-break:normal!important;overflow-wrap:break-word}
+.igs-price{white-space:nowrap;font-size:15px!important}
+/* 6 显示设置标签列加宽、语言按钮换行不挤标签 */
+.settings-row{gap:14px}
+.settings-row>span:first-child{flex:0 0 auto;min-width:92px}
+.settings-lang-group{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+/* 7 更新履历说明不截断 */
+.cl-item-text,.cl-ver-title{overflow:visible!important;text-overflow:clip!important;
+  -webkit-line-clamp:unset!important;max-height:none!important;white-space:normal!important}
+.igs-card,.igs-pack{min-width:0}
+@media(max-width:760px){.igs-price{font-size:13.5px!important}}
